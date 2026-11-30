@@ -17,7 +17,14 @@ This endpoint provides an OpenAI-compatible Responses path. Actual parameter sup
 * `qwen3.7-max`
 
 
-### 2. API Details
+### 2. Session Stickiness
+
+{% hint style="info" %}
+To protect concurrent capacity, the platform load-balances across multiple backend accounts. To improve cache hit rates in multi-turn conversations, include an `X-Session-Id` HTTP header with a random string; the platform will preferentially route requests to the same backend account.
+{% endhint %}
+
+
+### 3. API Details
 
 {% openapi-operation spec="dashscope-en-cn" path="/v1/responses" method="post" %}
 [OpenAPI DashScope](https://raw.githubusercontent.com/ngaa-dev/nsclouds-api-docs/main/docs/bundled/cn/en/dashscope.bundled.yaml)

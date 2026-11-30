@@ -79,8 +79,8 @@ CAPABILITY_CONFIG = {
   "gemini" => {
     default_source: "google",
     paths: [
-      "/v1beta/models/{model}:generateContent",
-      "/v1beta/models/{model}:streamGenerateContent",
+      "/v1/models/{model}:generateContent",
+      "/v1/models/{model}:streamGenerateContent",
     ],
     tag_name: "gemini_native",
     x_parent: "chat_completions",
@@ -370,7 +370,8 @@ def rewrite_operation(operation, capability, vendor, example_model, source_vendo
   end
   description = operation_description(capability, vendor, lang)
   new_operation["description"] = description if description
-  apply_example_model!(new_operation, example_model) unless vendor == "openai"
+  openai_image_capability = vendor == "openai" && %w[image_generations image_edits].include?(capability)
+  apply_example_model!(new_operation, example_model) unless openai_image_capability
   trim_generic_chat_examples!(new_operation) if capability == "chat" && source_vendor == "example"
   trim_generic_response_examples!(new_operation) if capability == "responses" && vendor != "openai"
   if %w[image_generations image_edits].include?(capability) && source_vendor == "example"

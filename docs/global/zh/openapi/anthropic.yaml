@@ -20,6 +20,11 @@ tags:
   x-page-title: Anthropic
   x-page-icon: brain
   description: Anthropic 的 Messages 协议 API
+- name: responses_anthropic
+  x-parent: chat_completions
+  x-page-title: Anthropic
+  x-page-icon: brain
+  description: Anthropic 的 Responses 协议 API
 paths:
   "/v1/chat/completions":
     post:
@@ -41,7 +46,7 @@ paths:
                 summary: 基础
                 description: 一个简单的对话示例，包含系统提示和用户消息。
                 value:
-                  model: claude-haiku-4-5-20251001
+                  model: anthropic/claude-fable-5
                   messages:
                   - role: system
                     content: You are a helpful assistant.
@@ -55,7 +60,7 @@ paths:
                 summary: 流式
                 description: '通过设置 stream: true 启用流式响应。'
                 value:
-                  model: claude-haiku-4-5-20251001
+                  model: anthropic/claude-fable-5
                   messages:
                   - role: system
                     content: You are a helpful assistant.
@@ -68,7 +73,7 @@ paths:
                 summary: 图像输入（多模态）
                 description: 使用支持视觉的模型分析图像。
                 value:
-                  model: claude-haiku-4-5-20251001
+                  model: anthropic/claude-fable-5
                   messages:
                   - role: user
                     content:
@@ -82,7 +87,7 @@ paths:
                 summary: 函数调用
                 description: 定义工具（函数）并让模型决定是否调用。
                 value:
-                  model: claude-haiku-4-5-20251001
+                  model: anthropic/claude-fable-5
                   messages:
                   - role: user
                     content: What's the weather in Boston?
@@ -121,7 +126,7 @@ paths:
                     id: chatcmpl-02VKOdtBIb7RkHb97f0WePbsjjQkB
                     object: chat.completion
                     created: 1773222937
-                    model: claude-haiku-4-5-20251001
+                    model: anthropic/claude-fable-5
                     choices:
                     - index: 0
                       message:
@@ -140,7 +145,7 @@ paths:
                     id: chatcmpl-789
                     object: chat.completion
                     created: 1677652300
-                    model: claude-haiku-4-5-20251001
+                    model: anthropic/claude-fable-5
                     choices:
                     - index: 0
                       message:
@@ -159,7 +164,7 @@ paths:
                     id: chatcmpl-abc
                     object: chat.completion
                     created: 1677652310
-                    model: claude-haiku-4-5-20251001
+                    model: anthropic/claude-fable-5
                     choices:
                     - index: 0
                       message:
@@ -185,12 +190,12 @@ paths:
                 streaming-response:
                   summary: 流式响应示例
                   description: 展示流式聊天过程中陆续发送的事件。
-                  value: "data: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hello!
-                    How are\",\"role\":\"assistant\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"
-                    you doing today? Is there anything I\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"
-                    can help you with?\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"
-                    \"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\U0001F60A\"}}]}\ndata:
-                    {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}]}\ndata:
+                  value: "data: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hello!
+                    How are\",\"role\":\"assistant\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"
+                    you doing today? Is there anything I\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"
+                    can help you with?\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"
+                    \"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\U0001F60A\"}}]}\ndata:
+                    {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}]}\ndata:
                     [DONE]\n"
         '400':
           "$ref": "#/components/responses/ErrorResponse"
@@ -217,7 +222,7 @@ paths:
               default:
                 summary: 基础
                 value:
-                  model: claude-haiku-4-5-20251001
+                  model: anthropic/claude-fable-5
                   messages:
                   - role: user
                     content: Hello
@@ -236,7 +241,7 @@ paths:
                     id: msg_123
                     type: message
                     role: assistant
-                    model: claude-haiku-4-5-20251001
+                    model: anthropic/claude-fable-5
                     content:
                     - type: text
                       text: Hello! How can I help you today?
@@ -244,6 +249,85 @@ paths:
                     usage:
                       input_tokens: 12
                       output_tokens: 9
+        '400':
+          "$ref": "#/components/responses/ErrorResponse"
+        '401':
+          "$ref": "#/components/responses/ErrorResponse"
+        '429':
+          "$ref": "#/components/responses/ErrorResponse"
+  "/v1/responses":
+    post:
+      tags:
+      - responses_anthropic
+      summary: 创建 Responses 响应
+      description: 提供与 OpenAI Responses 兼容的接口。具体支持的参数和行为因模型而异。
+      operationId: createResponse_anthropic
+      security:
+      - APIKeyHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/CreateResponseRequest"
+            examples:
+              default:
+                summary: 基础
+                description: 一个纯文本的基础 Responses 请求示例。
+                value:
+                  model: anthropic/claude-fable-5-large3
+                  input: Hello
+                  stream: false
+              streaming:
+                summary: 流式
+                description: '通过设置 stream: true 启用语义化事件流返回。'
+                value:
+                  model: anthropic/claude-fable-5-large3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_text
+                      text: Write a short welcome message for a new user.
+                  stream: true
+      responses:
+        '200':
+          description: 成功响应
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/ResponseObject"
+              examples:
+                default:
+                  summary: 基础响应
+                  value:
+                    id: resp_123
+                    object: response
+                    model: anthropic/claude-fable-5-large3
+                    output:
+                    - id: msg_123
+                      type: message
+                      role: assistant
+                      status: completed
+                      content:
+                      - type: output_text
+                        text: Hello! How can I help you today?
+                    usage:
+                      input_tokens: 12
+                      output_tokens: 9
+                      total_tokens: 21
+            text/event-stream:
+              schema:
+                type: string
+                description: Responses 流式返回使用 Server-Sent Events，并携带带类型的语义化事件。
+              examples:
+                streaming-response:
+                  summary: 流式响应示例
+                  description: 展示 Responses 流式调用期间的最小事件序列。
+                  value: |
+                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"anthropic/claude-fable-5-large3"}}
+                    data: {"type":"response.output_text.delta","sequence_number":1,"item_id":"msg_123","output_index":0,"content_index":0,"delta":"Hello"}
+                    data: {"type":"response.output_text.delta","sequence_number":2,"item_id":"msg_123","output_index":0,"content_index":0,"delta":" there!"}
+                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"anthropic/claude-fable-5-large3","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
         '400':
           "$ref": "#/components/responses/ErrorResponse"
         '401':

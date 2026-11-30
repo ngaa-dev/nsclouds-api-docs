@@ -369,13 +369,13 @@ paths:
         '429':
           $ref: '#/components/responses/ErrorResponse'
 
-  /v1beta/models/{model}:generateContent:
+  /v1/models/{model}:generateContent:
     post:
       tags:
         - chat_completions_google
-      summary: Gemini 生成内容 (v1beta)
+      summary: Gemini 生成内容 (v1)
       description: 提供与 Google Gemini 原生协议兼容的接口。
-      operationId: generateContentV1beta_google
+      operationId: generateContentV1_google
       security:
         - APIKeyHeader: []
       parameters:
@@ -425,13 +425,13 @@ paths:
         '429':
           $ref: '#/components/responses/ErrorResponse'
 
-  /v1beta/models/{model}:streamGenerateContent:
+  /v1/models/{model}:streamGenerateContent:
     post:
       tags:
         - chat_completions_google
-      summary: Gemini 流式生成内容 (v1beta)
+      summary: Gemini 流式生成内容 (v1)
       description: 提供与 Google Gemini 原生协议兼容的流式接口。
-      operationId: streamGenerateContentV1beta_google
+      operationId: streamGenerateContentV1_google
       security:
         - APIKeyHeader: []
       parameters:

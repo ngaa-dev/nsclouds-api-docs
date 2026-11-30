@@ -10,13 +10,18 @@ This endpoint provides an OpenAI-compatible Chat Completions path. Actual parame
 
 **Supported models：**
 
-* `qwen3.6-flash`
-* `qwen3.6-max-preview`
-* `qwen3.6-plus`
-* `qwen3.7-max`
+* `dashscope/qwen3.8-max`
+* `qwen3.8-max`
 
 
-### 2. API Details
+### 2. Session Stickiness
+
+{% hint style="info" %}
+To protect concurrent capacity, the platform load-balances across multiple backend accounts. To improve cache hit rates in multi-turn conversations, include an `X-Session-Id` HTTP header with a random string; the platform will preferentially route requests to the same backend account.
+{% endhint %}
+
+
+### 3. API Details
 
 {% openapi-operation spec="dashscope-en-global" path="/v1/chat/completions" method="post" %}
 [OpenAPI DashScope](https://raw.githubusercontent.com/ngaa-dev/nsclouds-api-docs/main/docs/bundled/global/en/dashscope.bundled.yaml)

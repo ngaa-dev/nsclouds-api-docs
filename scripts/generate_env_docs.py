@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from collections import defaultdict
 from dataclasses import dataclass
@@ -158,9 +159,10 @@ LANG_CONFIG["zh"]["navigation_label"] = "页面导航"
 LANG_CONFIG["en"]["navigation_label"] = "Available pages"
 
 CHAT_LEAF_ORDER = ("chat", "messages", "responses", "gemini")
+CONVERSATION_CAPABILITIES = {"chat", "messages", "responses", "gemini", "completions"}
 GEMINI_NATIVE_DOC_PATHS = (
-    "/v1beta/models/{model}:generateContent",
-    "/v1beta/models/{model}:streamGenerateContent",
+    "/v1/models/{model}:generateContent",
+    "/v1/models/{model}:streamGenerateContent",
 )
 GEMINI_NATIVE_ENDPOINTS = GEMINI_NATIVE_DOC_PATHS
 
@@ -494,6 +496,25 @@ def gpt_image_2_notes(lang: str, vendor: str, capability: str, models: list[str]
     return ""
 
 
+def session_stickiness_notes(lang: str, capability: str) -> str:
+    if capability not in CONVERSATION_CAPABILITIES:
+        return ""
+    if lang == "zh":
+        heading = "### 2. 会话粘性说明"
+        text = (
+            "平台为保障并发资源量，后端为多账号负载。如需提高缓存命中率，多轮对话模式可携带 HTTP 请求头 "
+            "`X-Session-Id`，值为随机字符串；平台会优先将请求路由到后端同一账号上。"
+        )
+    else:
+        heading = "### 2. Session Stickiness"
+        text = (
+            "To protect concurrent capacity, the platform load-balances across multiple backend accounts. "
+            "To improve cache hit rates in multi-turn conversations, include an `X-Session-Id` HTTP header "
+            "with a random string; the platform will preferentially route requests to the same backend account."
+        )
+    return f"{heading}\n\n" + info_hint(text) + "\n"
+
+
 def file_input_notes(lang: str, vendor: str, capability: str) -> str:
     if vendor != "openai" or capability not in {"chat", "responses"}:
         return ""
@@ -576,6 +597,15 @@ def openapi_path(capability: str) -> list[str]:
     ]
 
 
+def renumber_sections(sections: list[str], start: int) -> list[str]:
+    renumbered: list[str] = []
+    for section in sections:
+        section = re.sub(r"(?m)^### \d+\.", lambda _: f"### {start}.", section, count=1)
+        renumbered.append(section)
+        start += 1
+    return renumbered
+
+
 def build_capability_page(env: str, lang: str, vendor: str, capability: str, models: list[str]) -> str:
     cfg = LANG_CONFIG[lang]
     title = f"# {vendor_name(vendor)} - {capability_title(capability, lang)}"
@@ -585,16 +615,25 @@ def build_capability_page(env: str, lang: str, vendor: str, capability: str, mod
     blocks = "\n".join(
         build_openapi_block(spec_vendor, env, lang, path, vendor_name(vendor)) for path in openapi_path(capability)
     )
-    extra_section = "\n".join(
-        section
-        for section in (
-            file_input_notes(lang, vendor, capability),
-            gpt_image_2_notes(lang, vendor, capability, models),
-        )
-        if section
+    extra_sections = renumber_sections(
+        [
+            section
+            for section in (
+                session_stickiness_notes(lang, capability),
+                file_input_notes(lang, vendor, capability),
+                gpt_image_2_notes(lang, vendor, capability, models),
+            )
+            if section
+        ],
+        start=2,
     )
-    extra_block = f"{extra_section}\n" if extra_section else ""
-    openapi_section = cfg["openapi_section_after_extra"] if extra_section else cfg["openapi_section"]
+    extra_block = "\n".join(extra_sections) + "\n" if extra_sections else ""
+    openapi_section = re.sub(
+        r"^### \d+\.",
+        f"### {len(extra_sections) + 2}.",
+        cfg["openapi_section"],
+        count=1,
+    )
     return (
         f"{title}\n\n"
         f"{cfg['overview_section']}\n\n"

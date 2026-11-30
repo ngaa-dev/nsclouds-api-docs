@@ -9,6 +9,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_PATHS = ("/v1/images/generations", "/v1/images/edits")
+ENV_MODEL_FILES = {
+    "cn": ROOT / "scripts/data/cn_model_info.json",
+    "global": ROOT / "scripts/data/global_model_info.json",
+}
 
 
 def read_yaml(path):
@@ -17,6 +21,18 @@ def read_yaml(path):
          "puts JSON.generate(YAML.load_file(ARGV.fetch(0)))", str(path)],
         text=True,
     ))
+
+
+def image_vendors(env):
+    payload = json.loads(ENV_MODEL_FILES[env].read_text(encoding="utf-8"))
+    vendors = set()
+    for item in payload.get("data", []):
+        info = item.get("model_info") or {}
+        vendor = (info.get("original_provider") or "").strip().lower()
+        endpoints = info.get("supported_endpoints") or []
+        if vendor and any(path in endpoints for path in IMAGE_PATHS):
+            vendors.add(vendor)
+    return vendors
 
 
 class ImageTemplateTests(unittest.TestCase):
@@ -51,9 +67,14 @@ class ImageTemplateTests(unittest.TestCase):
                     if vendor in ("dashscope", "zai"):
                         self.assertNotIn("text/event-stream", operation["responses"]["200"]["content"])
                     covered.add((env, lang, vendor))
-        self.assertTrue({(env, lang, vendor)
-                         for env in ("cn", "global") for lang in ("en", "zh")
-                         for vendor in ("dashscope", "zai")} <= covered)
+        expected = {
+            (env, lang, vendor)
+            for env in ("cn", "global")
+            for lang in ("en", "zh")
+            for vendor in image_vendors(env)
+            if vendor != "openai"
+        }
+        self.assertEqual(covered, expected)
 
     def test_openai_keeps_its_dedicated_image_operations(self):
         covered = set()
