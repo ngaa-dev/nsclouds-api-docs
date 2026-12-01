@@ -13,7 +13,14 @@ xAI 在当前环境中提供的对话生成能力。
 * `grok-code-fast-1`
 
 
-### 2. 接口详情
+### 2. 会话粘性说明
+
+{% hint style="info" %}
+平台为保障并发资源量，后端为多账号负载。如需提高缓存命中率，多轮对话模式可携带 HTTP 请求头 `X-Session-Id`，值为随机字符串；平台会优先将请求路由到后端同一账号上。
+{% endhint %}
+
+
+### 3. 接口详情
 
 {% openapi-operation spec="xai-zh-global" path="/v1/chat/completions" method="post" %}
 [OpenAPI xAI](https://raw.githubusercontent.com/ngaa-dev/nsclouds-api-docs/main/docs/bundled/global/zh/xai.bundled.yaml)
