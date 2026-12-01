@@ -15,11 +15,6 @@ This endpoint provides gpt-image-2 image capabilities through the OpenAI Images 
 * `gpt-image-2.5-flare-oai`
 * `gpt-image-2.5-sunburst-az`
 * `gpt-image-2.5-sunburst-oai`
-* `openai/gpt-image-2`
-* `openai/gpt-image-2.5-flare-az`
-* `openai/gpt-image-2.5-flare-oai`
-* `openai/gpt-image-2.5-sunburst-az`
-* `openai/gpt-image-2.5-sunburst-oai`
 
 
 ### 2. gpt-image-2 Parameter Notes

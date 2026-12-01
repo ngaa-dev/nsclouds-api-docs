@@ -13,9 +13,6 @@ Google 在当前环境中提供的对话生成能力。
 * `gemini-3.1-flash-lite-preview`
 * `gemini-3.1-pro-preview`
 * `gemini-4-argon-gcp`
-* `google/gemini-3.1-flash-lite-preview`
-* `google/gemini-3.1-pro-preview`
-* `google/gemini-4-argon-gcp`
 
 
 ### 2. 会话粘性说明

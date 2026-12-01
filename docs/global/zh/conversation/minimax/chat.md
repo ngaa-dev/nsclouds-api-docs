@@ -11,7 +11,6 @@ MiniMax 在当前环境中提供的对话生成能力。
 **模型列表：**
 
 * `MiniMax-M3`
-* `minimax/MiniMax-M3`
 
 
 ### 2. 会话粘性说明

@@ -12,8 +12,6 @@ Google 在当前环境中提供的 Gemini 原生协议能力。
 
 * `gemini-3.1-flash-lite-preview`
 * `gemini-3.1-pro-preview`
-* `google/gemini-3.1-flash-lite-preview`
-* `google/gemini-3.1-pro-preview`
 
 
 ### 2. 会话粘性说明

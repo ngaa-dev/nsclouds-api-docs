@@ -12,8 +12,6 @@ Moonshot AI 在当前环境中提供的 Messages 协议能力。
 
 * `kimi-k3`
 * `kimi-k3-large`
-* `moonshotai/kimi-k3`
-* `moonshotai/kimi-k3-large`
 
 
 ### 2. 会话粘性说明

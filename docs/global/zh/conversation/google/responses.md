@@ -11,7 +11,6 @@ Google 在当前环境中提供的 Responses 协议能力。
 **模型列表：**
 
 * `gemini-4-argon-gcp`
-* `google/gemini-4-argon-gcp`
 
 
 ### 2. 会话粘性说明

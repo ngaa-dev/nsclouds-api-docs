@@ -13,9 +13,6 @@ DeepSeek 在当前环境中提供的对话生成能力。
 * `deepseek-v3.2`
 * `deepseek-v4-pro`
 * `deepseek-v4.1-flash`
-* `deepseek/deepseek-v3.2`
-* `deepseek/deepseek-v4-pro`
-* `deepseek/deepseek-v4.1-flash`
 
 
 ### 2. 会话粘性说明

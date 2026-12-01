@@ -20,16 +20,6 @@ OpenAI 在当前环境中提供的 Responses 协议能力。
 * `gpt-6.1-sol-az`
 * `gpt-6.1-sol-large`
 * `gpt-6.1-sol-oai`
-* `openai/gpt-5.5`
-* `openai/gpt-5.6-luna`
-* `openai/gpt-5.6-sol`
-* `openai/gpt-5.6-terra`
-* `openai/gpt-6-astra-az`
-* `openai/gpt-6-astra-large`
-* `openai/gpt-6-astra-oai`
-* `openai/gpt-6.1-sol-az`
-* `openai/gpt-6.1-sol-large`
-* `openai/gpt-6.1-sol-oai`
 
 
 ### 2. 会话粘性说明

@@ -12,8 +12,6 @@ DeepSeek 在当前环境中提供的 Messages 协议能力。
 
 * `deepseek-v4-pro`
 * `deepseek-v4.1-flash`
-* `deepseek/deepseek-v4-pro`
-* `deepseek/deepseek-v4.1-flash`
 
 
 ### 2. 会话粘性说明

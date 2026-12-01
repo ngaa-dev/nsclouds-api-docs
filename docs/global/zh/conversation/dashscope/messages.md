@@ -10,7 +10,6 @@ DashScope 在当前环境中提供的 Messages 协议能力。
 
 **模型列表：**
 
-* `dashscope/qwen3.8-max`
 * `qwen3.8-max`
 
 

@@ -10,21 +10,6 @@ This endpoint provides an OpenAI-compatible Responses path. Actual parameter sup
 
 **Supported models：**
 
-* `anthropic/claude-fable-5-large3`
-* `anthropic/claude-fable-5.1-aws`
-* `anthropic/claude-fable-5.1-large2`
-* `anthropic/claude-fable-5.1-large3`
-* `anthropic/claude-haiku-5.5-aws`
-* `anthropic/claude-haiku-5.5-large2`
-* `anthropic/claude-haiku-5.5-large3`
-* `anthropic/claude-opus-5-large3`
-* `anthropic/claude-opus-5.5-aws`
-* `anthropic/claude-opus-5.5-large2`
-* `anthropic/claude-opus-5.5-large3`
-* `anthropic/claude-sonnet-5-large2`
-* `anthropic/claude-sonnet-5-large3`
-* `anthropic/claude-sonnet-5.5-aws`
-* `anthropic/claude-sonnet-5.5-large3`
 * `claude-fable-5-large3`
 * `claude-fable-5.1-aws`
 * `claude-fable-5.1-large2`
@@ -45,7 +30,7 @@ This endpoint provides an OpenAI-compatible Responses path. Actual parameter sup
 ### 2. Session Stickiness
 
 {% hint style="info" %}
-To protect concurrent capacity, the platform load-balances across multiple backend accounts. To improve cache hit rates in multi-turn conversations, include an `X-Session-Id` HTTP header with a random string; the platform will preferentially route requests to the same backend account.
+To ensure concurrent resource availability, the backend uses multi-account load balancing. To improve cache hit rates in multi-turn conversation mode, include the HTTP request header `X-Session-Id` with a random string in your request. The platform will preferentially route requests to the same backend account.
 {% endhint %}
 
 

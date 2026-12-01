@@ -10,27 +10,6 @@ Anthropic 在当前环境中提供的 Messages 协议能力。
 
 **模型列表：**
 
-* `anthropic/claude-fable-5`
-* `anthropic/claude-fable-5-large3`
-* `anthropic/claude-fable-5.1`
-* `anthropic/claude-fable-5.1-aws`
-* `anthropic/claude-fable-5.1-large2`
-* `anthropic/claude-fable-5.1-large3`
-* `anthropic/claude-haiku-5.5`
-* `anthropic/claude-haiku-5.5-aws`
-* `anthropic/claude-haiku-5.5-large2`
-* `anthropic/claude-haiku-5.5-large3`
-* `anthropic/claude-opus-4.8`
-* `anthropic/claude-opus-5-large3`
-* `anthropic/claude-opus-5.5`
-* `anthropic/claude-opus-5.5-aws`
-* `anthropic/claude-opus-5.5-large2`
-* `anthropic/claude-opus-5.5-large3`
-* `anthropic/claude-sonnet-5-large2`
-* `anthropic/claude-sonnet-5-large3`
-* `anthropic/claude-sonnet-5.5`
-* `anthropic/claude-sonnet-5.5-aws`
-* `anthropic/claude-sonnet-5.5-large3`
 * `claude-fable-5`
 * `claude-fable-5-large3`
 * `claude-fable-5.1`
