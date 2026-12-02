@@ -36,7 +36,7 @@ This endpoint provides an OpenAI-compatible Chat Completions path. Actual parame
 ### 2. Session Stickiness
 
 {% hint style="info" %}
-To ensure concurrent resource availability, the backend uses multi-account load balancing. To improve cache hit rates in multi-turn conversation mode, include the HTTP request header `X-Session-Id` with a random string in your request. The platform will preferentially route requests to the same backend account.
+To ensure concurrent resource availability, the backend uses multi-account load balancing. To improve cache hit rates in multi-turn conversation mode, include the HTTP request header X-Session-Id with a random string in your request, keeping it unchanged within the same session. The platform will preferentially route requests to the same backend account.
 {% endhint %}
 
 

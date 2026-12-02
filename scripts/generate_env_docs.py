@@ -212,8 +212,11 @@ def load_model_records(env: str) -> list[ModelRecord]:
     return records
 
 
-def unique_model_names(records: Iterable[ModelRecord]) -> list[str]:
-    return sorted({record.model_name for record in records if record.model_name})
+def display_model_name(vendor: str, model_name: str) -> str:
+    prefix = f"{vendor}/"
+    if model_name.startswith(prefix):
+        return model_name[len(prefix):]
+    return model_name
 
 
 def order_vendors(env: str, vendors: Iterable[str]) -> list[str]:
@@ -297,18 +300,23 @@ def vendor_name(vendor: str) -> str:
 def models_for_capability(env_index: dict, vendor: str, capability: str) -> list[str]:
     records = env_index["by_vendor"][vendor]
     if capability in {"chat", "completions"}:
-        return unique_model_names(record for record in records if has_endpoint(record, "/v1/chat/completions"))
-    if capability == "gemini":
-        return unique_model_names(record for record in records if any(endpoint in record.endpoints for endpoint in GEMINI_NATIVE_ENDPOINTS))
-    endpoint_map = {
-        "messages": "/v1/messages",
-        "responses": "/v1/responses",
-        "image_generations": "/v1/images/generations",
-        "image_edits": "/v1/images/edits",
-        "audio_transcriptions": "/v1/audio/transcriptions",
-    }
-    endpoint = endpoint_map[capability]
-    return unique_model_names(record for record in records if has_endpoint(record, endpoint))
+        selected = (record for record in records if has_endpoint(record, "/v1/chat/completions"))
+    elif capability == "gemini":
+        selected = (
+            record
+            for record in records
+            if any(endpoint in record.endpoints for endpoint in GEMINI_NATIVE_ENDPOINTS)
+        )
+    else:
+        endpoint_map = {
+            "messages": "/v1/messages",
+            "responses": "/v1/responses",
+            "image_generations": "/v1/images/generations",
+            "image_edits": "/v1/images/edits",
+            "audio_transcriptions": "/v1/audio/transcriptions",
+        }
+        selected = (record for record in records if has_endpoint(record, endpoint_map[capability]))
+    return sorted({display_model_name(vendor, record.model_name) for record in selected if record.model_name})
 
 
 def build_openapi_block(spec_vendor: str, env: str, lang: str, path: str, label: str) -> str:
@@ -503,14 +511,15 @@ def session_stickiness_notes(lang: str, capability: str) -> str:
         heading = "### 2. 会话粘性说明"
         text = (
             "平台为保障并发资源量，后端为多账号负载。如需提高缓存命中率，多轮对话模式可携带 HTTP 请求头 "
-            "`X-Session-Id`，值为随机字符串；平台会优先将请求路由到后端同一账号上。"
+            "X-Session-Id，值为随机字符串，同一会话保持不变；平台会优先将请求路由到后端同一账号上。"
         )
     else:
         heading = "### 2. Session Stickiness"
         text = (
-            "To protect concurrent capacity, the platform load-balances across multiple backend accounts. "
-            "To improve cache hit rates in multi-turn conversations, include an `X-Session-Id` HTTP header "
-            "with a random string; the platform will preferentially route requests to the same backend account."
+            "To ensure concurrent resource availability, the backend uses multi-account load balancing. "
+            "To improve cache hit rates in multi-turn conversation mode, include the HTTP request header "
+            "X-Session-Id with a random string in your request, keeping it unchanged within the same session. "
+            "The platform will preferentially route requests to the same backend account."
         )
     return f"{heading}\n\n" + info_hint(text) + "\n"
 
