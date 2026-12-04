@@ -76,11 +76,18 @@ CAPABILITY_CONFIG = {
     x_parent: "audio_transcriptions",
     icon: "mic",
   },
+  "embeddings" => {
+    default_source: "openai",
+    path: "/v1/embeddings",
+    tag_name: "embeddings",
+    x_parent: "embeddings",
+    icon: "database",
+  },
   "gemini" => {
     default_source: "google",
     paths: [
-      "/v1beta/models/{model}:generateContent",
-      "/v1beta/models/{model}:streamGenerateContent",
+      "/v1/models/{model}:generateContent",
+      "/v1/models/{model}:streamGenerateContent",
     ],
     tag_name: "gemini_native",
     x_parent: "chat_completions",
@@ -155,6 +162,7 @@ def capability_title(capability, lang)
       "image_generations" => "Image Generations",
       "image_edits" => "Image Edits",
       "audio_transcriptions" => "Audio Transcriptions",
+      "embeddings" => "Embeddings",
     },
     "en" => {
       "chat" => "Chat Completions",
@@ -164,6 +172,7 @@ def capability_title(capability, lang)
       "image_generations" => "Image Generations",
       "image_edits" => "Image Edits",
       "audio_transcriptions" => "Audio Transcriptions",
+      "embeddings" => "Embeddings",
     },
   }
   titles.fetch(lang).fetch(capability)
@@ -181,6 +190,7 @@ def capability_description(capability, vendor, lang)
       "image_generations" => "#{brand} 的图像生成 API",
       "image_edits" => "#{brand} 的图像编辑 API",
       "audio_transcriptions" => "#{brand} 的音频转录 API",
+      "embeddings" => "#{brand} 的向量嵌入 API",
       "gemini" => "#{brand} 的 Gemini 原生协议 API",
     }.fetch(capability)
   else
@@ -192,6 +202,7 @@ def capability_description(capability, vendor, lang)
       "image_generations" => "#{brand}'s image generations API",
       "image_edits" => "#{brand}'s image edits API",
       "audio_transcriptions" => "#{brand}'s audio transcriptions API",
+      "embeddings" => "#{brand}'s embeddings API",
       "gemini" => "#{brand}'s Gemini native API",
     }.fetch(capability)
   end
@@ -244,16 +255,22 @@ def canonical_example_model(entries)
 end
 
 
+def public_model_name?(model_name)
+  !model_name.to_s.strip.empty? && !model_name.include?("/")
+end
+
+
 def example_models_for_env(env)
   payload = load_json(ENV_MODEL_FILES.fetch(env))
   by_vendor = Hash.new { |hash, key| hash[key] = [] }
   payload.fetch("data", []).each do |item|
     info = item.fetch("model_info", {})
     vendor = info["original_provider"].to_s.strip.downcase
-    next if vendor.empty?
+    model_name = item["model_name"].to_s.strip
+    next if vendor.empty? || !public_model_name?(model_name)
 
     by_vendor[vendor] << {
-      "model_name" => item["model_name"],
+      "model_name" => model_name,
       "mode" => info["mode"],
       "endpoints" => info["supported_endpoints"] || [],
     }
@@ -268,6 +285,7 @@ def example_models_for_env(env)
       "image_generations" => canonical_example_model(entries.select { |entry| entry["endpoints"].include?("/v1/images/generations") }),
       "image_edits" => canonical_example_model(entries.select { |entry| entry["endpoints"].include?("/v1/images/edits") }),
       "audio_transcriptions" => canonical_example_model(entries.select { |entry| entry["endpoints"].include?("/v1/audio/transcriptions") }),
+      "embeddings" => canonical_example_model(entries.select { |entry| entry["endpoints"].include?("/v1/embeddings") }),
       "gemini" => canonical_example_model(entries.select { |entry| (entry["endpoints"] & GEMINI_NATIVE_DETECTION_ENDPOINTS).any? }),
     }
   end
@@ -345,6 +363,7 @@ def operation_description(capability, vendor, lang)
       "image_generations" => "提供与 OpenAI Images 兼容的图像生成接口。具体支持的能力因模型而异。",
       "image_edits" => "提供与 OpenAI Images 兼容的图像编辑接口。具体支持的能力因模型而异。",
       "audio_transcriptions" => "提供与 OpenAI Audio Transcriptions 兼容的音频转写接口。具体支持的能力因模型而异。",
+      "embeddings" => "提供与 OpenAI Embeddings 兼容的向量嵌入接口。具体支持的参数因模型而异。",
       "gemini" => "提供与 Google Gemini 原生协议兼容的接口。",
     },
     "en" => {
@@ -355,6 +374,7 @@ def operation_description(capability, vendor, lang)
       "image_generations" => "Provides an OpenAI-compatible Images generation endpoint. Supported capabilities may vary by model.",
       "image_edits" => "Provides an OpenAI-compatible Images editing endpoint. Supported capabilities may vary by model.",
       "audio_transcriptions" => "Provides an OpenAI-compatible Audio Transcriptions endpoint. Supported capabilities may vary by model.",
+      "embeddings" => "Provides an OpenAI-compatible Embeddings endpoint. Supported parameters may vary by model.",
       "gemini" => "Provides a Google Gemini native-compatible endpoint.",
     },
   }
@@ -370,7 +390,8 @@ def rewrite_operation(operation, capability, vendor, example_model, source_vendo
   end
   description = operation_description(capability, vendor, lang)
   new_operation["description"] = description if description
-  apply_example_model!(new_operation, example_model) unless vendor == "openai"
+  openai_image_capability = vendor == "openai" && %w[image_generations image_edits].include?(capability)
+  apply_example_model!(new_operation, example_model) unless openai_image_capability
   trim_generic_chat_examples!(new_operation) if capability == "chat" && source_vendor == "example"
   trim_generic_response_examples!(new_operation) if capability == "responses" && vendor != "openai"
   if %w[image_generations image_edits].include?(capability) && source_vendor == "example"
@@ -397,10 +418,11 @@ def capabilities_for_env(env)
   payload.fetch("data", []).each do |item|
     info = item.fetch("model_info", {})
     vendor = info["original_provider"].to_s.strip.downcase
-    next if vendor.empty?
+    model_name = item["model_name"].to_s.strip
+    next if vendor.empty? || !public_model_name?(model_name)
 
     by_vendor[vendor] << {
-      "model_name" => item["model_name"],
+      "model_name" => model_name,
       "mode" => info["mode"],
       "endpoints" => info["supported_endpoints"] || [],
     }
@@ -417,6 +439,7 @@ def capabilities_for_env(env)
     caps << "image_generations" if entries.any? { |entry| entry["endpoints"].include?("/v1/images/generations") }
     caps << "image_edits" if entries.any? { |entry| entry["endpoints"].include?("/v1/images/edits") }
     caps << "audio_transcriptions" if entries.any? { |entry| entry["endpoints"].include?("/v1/audio/transcriptions") }
+    caps << "embeddings" if entries.any? { |entry| entry["endpoints"].include?("/v1/embeddings") }
     caps << "gemini" if entries.any? { |entry| (entry["endpoints"] & GEMINI_NATIVE_DETECTION_ENDPOINTS).any? }
     public_caps[vendor] = caps.uniq if caps.any?
   end

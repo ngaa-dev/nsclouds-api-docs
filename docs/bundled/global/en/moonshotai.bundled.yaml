@@ -37,6 +37,11 @@ tags:
     x-page-title: Moonshot AI
     x-page-icon: brain
     description: Moonshot AI's Messages protocol API
+  - name: responses_moonshotai
+    x-parent: chat_completions
+    x-page-title: Moonshot AI
+    x-page-icon: brain
+    description: Moonshot AI's Responses API
 paths:
   /v1/chat/completions:
     post:
@@ -58,7 +63,7 @@ paths:
                 summary: Basic
                 description: A simple conversation example with system prompt and user message.
                 value:
-                  model: moonshotai/kimi-k2.6
+                  model: kimi-k3
                   messages:
                     - role: system
                       content: You are a helpful assistant.
@@ -72,7 +77,7 @@ paths:
                 summary: Streaming
                 description: 'Enable streaming response by setting stream: true.'
                 value:
-                  model: moonshotai/kimi-k2.6
+                  model: kimi-k3
                   messages:
                     - role: system
                       content: You are a helpful assistant.
@@ -85,7 +90,7 @@ paths:
                 summary: Image Input (Multimodal)
                 description: Use vision-enabled models to analyze images.
                 value:
-                  model: moonshotai/kimi-k2.6
+                  model: kimi-k3
                   messages:
                     - role: user
                       content:
@@ -99,7 +104,7 @@ paths:
                 summary: Function Calling
                 description: Define tools (functions) and let the model decide whether to call them.
                 value:
-                  model: moonshotai/kimi-k2.6
+                  model: kimi-k3
                   messages:
                     - role: user
                       content: What's the weather in Boston?
@@ -138,7 +143,7 @@ paths:
                     id: chatcmpl-8415e78a-7989-99de-9e4f-2b0ec895f35f
                     object: chat.completion
                     created: 1773224824
-                    model: moonshotai/kimi-k2.6
+                    model: kimi-k3
                     choices:
                       - index: 0
                         message:
@@ -163,7 +168,7 @@ paths:
                     id: chatcmpl-789
                     object: chat.completion
                     created: 1677652300
-                    model: moonshotai/kimi-k2.6
+                    model: kimi-k3
                     choices:
                       - index: 0
                         message:
@@ -181,7 +186,7 @@ paths:
                     id: chatcmpl-abc
                     object: chat.completion
                     created: 1677652310
-                    model: moonshotai/kimi-k2.6
+                    model: kimi-k3
                     choices:
                       - index: 0
                         message:
@@ -207,17 +212,17 @@ paths:
                   summary: Streaming Response Example
                   description: Shows events sent sequentially during streaming chat process.
                   value: |
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":"Hello","role":"assistant"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" there"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":"!"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" How"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" can"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" I"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" help"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" you"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" today"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":"?"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"finish_reason":"stop","index":0,"delta":{}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":"Hello","role":"assistant"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" there"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":"!"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" How"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" can"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" I"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" help"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" you"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" today"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":"?"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"finish_reason":"stop","index":0,"delta":{}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
                     data: [DONE]
         '400':
           $ref: '#/components/responses/ErrorResponse'
@@ -244,7 +249,7 @@ paths:
               default:
                 summary: Basic
                 value:
-                  model: moonshotai/kimi-k2.6
+                  model: kimi-k3
                   messages:
                     - role: user
                       content: Hello
@@ -263,7 +268,7 @@ paths:
                     id: msg_123
                     type: message
                     role: assistant
-                    model: moonshotai/kimi-k2.6
+                    model: kimi-k3
                     content:
                       - type: text
                         text: Hello! How can I help you today?
@@ -271,6 +276,85 @@ paths:
                     usage:
                       input_tokens: 12
                       output_tokens: 9
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+        '429':
+          $ref: '#/components/responses/ErrorResponse'
+  /v1/responses:
+    post:
+      tags:
+        - responses_moonshotai
+      summary: Create Response
+      description: Provides an OpenAI-compatible Responses endpoint. Supported parameters and behavior may vary by model.
+      operationId: createResponse_moonshotai
+      security:
+        - APIKeyHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateResponseRequest'
+            examples:
+              default:
+                summary: Basic
+                description: A simple text-only Responses request.
+                value:
+                  model: kimi-k3
+                  input: Hello
+                  stream: false
+              streaming:
+                summary: Streaming
+                description: Enable semantic event streaming by setting stream to true.
+                value:
+                  model: kimi-k3
+                  input:
+                    - role: user
+                      content:
+                        - type: input_text
+                          text: Write a short welcome message for a new user.
+                  stream: true
+      responses:
+        '200':
+          description: Success Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResponseObject'
+              examples:
+                default:
+                  summary: Basic Response
+                  value:
+                    id: resp_123
+                    object: response
+                    model: kimi-k3
+                    output:
+                      - id: msg_123
+                        type: message
+                        role: assistant
+                        status: completed
+                        content:
+                          - type: output_text
+                            text: Hello! How can I help you today?
+                    usage:
+                      input_tokens: 12
+                      output_tokens: 9
+                      total_tokens: 21
+            text/event-stream:
+              schema:
+                type: string
+                description: Responses streaming returns Server-Sent Events with typed semantic event payloads.
+              examples:
+                streaming-response:
+                  summary: Streaming Response Example
+                  description: Shows a minimal sequence of semantic events emitted during Responses streaming.
+                  value: |
+                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"kimi-k3"}}
+                    data: {"type":"response.output_text.delta","sequence_number":1,"item_id":"msg_123","output_index":0,"content_index":0,"delta":"Hello"}
+                    data: {"type":"response.output_text.delta","sequence_number":2,"item_id":"msg_123","output_index":0,"content_index":0,"delta":" there!"}
+                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"kimi-k3","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
         '400':
           $ref: '#/components/responses/ErrorResponse'
         '401':

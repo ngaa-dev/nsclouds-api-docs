@@ -10,16 +10,26 @@ OpenAI 在当前环境中提供的对话生成能力。
 
 **模型列表：**
 
-* `gpt-5`
-* `gpt-5.1`
-* `gpt-5.2`
-* `gpt-5.3-codex`
-* `gpt-5.4`
-* `gpt-5.4-mini`
 * `gpt-5.5`
+* `gpt-5.6-luna`
+* `gpt-5.6-sol`
+* `gpt-5.6-terra`
+* `gpt-6-astra-az`
+* `gpt-6-astra-large`
+* `gpt-6-astra-oai`
+* `gpt-6.1-sol-az`
+* `gpt-6.1-sol-large`
+* `gpt-6.1-sol-oai`
 
 
-### 2. 文件输入说明
+### 2. 会话粘性说明
+
+{% hint style="info" %}
+平台为保障并发资源量，后端为多账号负载。如需提高缓存命中率，多轮对话模式可携带 HTTP 请求头 X-Session-Id，值为随机字符串，同一会话保持不变；平台会优先将请求路由到后端同一账号上。
+{% endhint %}
+
+
+### 3. 文件输入说明
 
 {% hint style="info" %}
 `/v1/chat/completions` 支持通过 `file_data` 传入 base64 文件内容，也兼容 OpenAI 的 `file_id` 字段；不支持 `file_url`。如需通过 URL 传入文件，请使用 Responses API。
@@ -31,7 +41,7 @@ OpenAI 在当前环境中提供的对话生成能力。
 | `file_id` | OpenAI 兼容字段，适配中 | 来源于 Files API 上传后返回的文件 ID，实际可用性取决于文件托管和模型侧支持 |
 | `file_url` | 不支持 | 请改用 `/v1/responses` 的 `input_file.file_url` |
 
-### 3. 接口详情
+### 4. 接口详情
 
 {% openapi-operation spec="openai-zh-global" path="/v1/chat/completions" method="post" %}
 [OpenAPI OpenAI](https://raw.githubusercontent.com/ngaa-dev/nsclouds-api-docs/main/docs/bundled/global/zh/openai.bundled.yaml)

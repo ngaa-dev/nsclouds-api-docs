@@ -1,0 +1,130 @@
+---
+openapi: 3.1.0
+info:
+  "$ref": "./_common.yaml#/info"
+servers:
+  "$ref": "./_common.yaml#/servers"
+tags:
+- "$ref": "./_common.yaml#/tags/0"
+- "$ref": "./_common.yaml#/tags/1"
+- "$ref": "./_common.yaml#/tags/2"
+- "$ref": "./_common.yaml#/tags/3"
+- "$ref": "./_common.yaml#/tags/4"
+- name: embeddings_openai
+  x-parent: embeddings
+  x-page-title: OpenAI
+  x-page-icon: database
+  description: OpenAI's embeddings API
+paths:
+  "/v1/embeddings":
+    post:
+      tags:
+      - embeddings_openai
+      summary: Create Embedding
+      description: Get vector representations for given inputs. Compatible with OpenAI's
+        Embeddings API.
+      operationId: createEmbedding_openai
+      security:
+      - APIKeyHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/CreateEmbeddingRequest"
+            examples:
+              default:
+                summary: Basic
+                description: Generate embedding for a single string input.
+                value:
+                  model: bge-m3
+                  input: The quick brown fox jumps over the lazy dog
+              multiple-inputs:
+                summary: Multiple Inputs
+                description: Generate embeddings for multiple string inputs.
+                value:
+                  model: bge-m3
+                  input:
+                  - Hello world
+                  - OpenAI is amazing
+              base64-format:
+                summary: Base64 Format
+                description: Return embeddings in base64 encoding.
+                value:
+                  model: bge-m3
+                  input: Example text
+                  encoding_format: base64
+              with-dimensions:
+                summary: Specify Dimensions
+                description: Specify output dimensions.
+                value:
+                  model: bge-m3
+                  input: Example text
+                  dimensions: 256
+      responses:
+        '200':
+          description: Success Response
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/EmbeddingResponse"
+              examples:
+                default-response:
+                  summary: Basic Response
+                  description: Basic response for single input.
+                  value:
+                    object: list
+                    data:
+                    - object: embedding
+                      embedding:
+                      - -0.006929283495992422
+                      - -0.005336422007530928
+                      - -0.024047505110502243
+                      index: 0
+                    model: bge-m3
+                    usage:
+                      prompt_tokens: 8
+                      total_tokens: 8
+                multiple-inputs-response:
+                  summary: Multiple Inputs Response
+                  description: Response for multiple inputs, containing multiple embeddings.
+                  value:
+                    object: list
+                    data:
+                    - object: embedding
+                      embedding:
+                      - 0.1
+                      - 0.2
+                      - 0.3
+                      index: 0
+                    - object: embedding
+                      embedding:
+                      - 0.4
+                      - 0.5
+                      - 0.6
+                      index: 1
+                    model: bge-m3
+                    usage:
+                      prompt_tokens: 6
+                      total_tokens: 6
+                base64-response:
+                  summary: Base64 Response
+                  description: Embeddings returned in base64 encoding.
+                  value:
+                    object: list
+                    data:
+                    - object: embedding
+                      embedding: YmFzZTY0X2VuY29kZWRfZGF0YQ==
+                      index: 0
+                    model: bge-m3
+                    usage:
+                      prompt_tokens: 2
+                      total_tokens: 2
+        '400':
+          "$ref": "#/components/responses/ErrorResponse"
+        '401':
+          "$ref": "#/components/responses/ErrorResponse"
+        '429':
+          "$ref": "#/components/responses/ErrorResponse"
+components:
+  "$ref": "./_common.yaml#/components"

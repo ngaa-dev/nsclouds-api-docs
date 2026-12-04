@@ -11,6 +11,10 @@ OpenAI 在当前环境中提供的图像生成能力。
 **模型列表：**
 
 * `gpt-image-2`
+* `gpt-image-2.5-flare-az`
+* `gpt-image-2.5-flare-oai`
+* `gpt-image-2.5-sunburst-az`
+* `gpt-image-2.5-sunburst-oai`
 
 
 ### 2. gpt-image-2 参数说明

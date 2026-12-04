@@ -369,13 +369,13 @@ paths:
         '429':
           $ref: '#/components/responses/ErrorResponse'
 
-  /v1beta/models/{model}:generateContent:
+  /v1/models/{model}:generateContent:
     post:
       tags:
         - chat_completions_google
-      summary: Gemini Generate Content (v1beta)
+      summary: Gemini Generate Content (v1)
       description: Provides a Google Gemini native-compatible endpoint.
-      operationId: generateContentV1beta_google
+      operationId: generateContentV1_google
       security:
         - APIKeyHeader: []
       parameters:
@@ -425,13 +425,13 @@ paths:
         '429':
           $ref: '#/components/responses/ErrorResponse'
 
-  /v1beta/models/{model}:streamGenerateContent:
+  /v1/models/{model}:streamGenerateContent:
     post:
       tags:
         - chat_completions_google
-      summary: Gemini Stream Generate Content (v1beta)
+      summary: Gemini Stream Generate Content (v1)
       description: Provides a Google Gemini native-compatible streaming endpoint.
-      operationId: streamGenerateContentV1beta_google
+      operationId: streamGenerateContentV1_google
       security:
         - APIKeyHeader: []
       parameters:
