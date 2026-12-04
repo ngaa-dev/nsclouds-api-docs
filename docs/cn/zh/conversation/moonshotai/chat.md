@@ -11,6 +11,14 @@ Moonshot AI 在当前环境中提供的对话生成能力。
 **模型列表：**
 
 * `kimi-k2.6`
+* `kimi-k2.7-code`
+* `kimi-k2.7-code-large`
+* `kimi-k3`
+* `kimi-k3-large2`
+* `kimi-k3-large4`
+* `kimi-k3-large5`
+* `kimi-k3-large6`
+* `kimi-k3.1-pro-large`
 
 
 ### 2. 会话粘性说明

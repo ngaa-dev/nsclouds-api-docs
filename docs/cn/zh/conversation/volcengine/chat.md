@@ -10,8 +10,9 @@ Volcengine 在当前环境中提供的对话生成能力。
 
 **模型列表：**
 
-* `doubao-seed-2-0-lite-260215`
 * `doubao-seed-2-0-pro-260215`
+* `doubao-seed-2.1-pro`
+* `doubao-seed-2.1-turbo`
 
 
 ### 2. 会话粘性说明

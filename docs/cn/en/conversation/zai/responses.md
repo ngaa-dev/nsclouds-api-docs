@@ -11,6 +11,12 @@ This endpoint provides an OpenAI-compatible Responses path. Actual parameter sup
 **Supported models：**
 
 * `glm-4.7`
+* `glm-5.1-large`
+* `glm-5.3`
+* `glm-5.3-flash-large`
+* `glm-5.3-flashx-large`
+* `glm-5.3-large`
+* `glm-5.3-large2`
 
 
 ### 2. Session Stickiness

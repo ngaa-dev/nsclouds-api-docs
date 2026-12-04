@@ -10,8 +10,9 @@ This endpoint provides an OpenAI-compatible Chat Completions path. Actual parame
 
 **Supported models：**
 
-* `doubao-seed-2-0-lite-260215`
 * `doubao-seed-2-0-pro-260215`
+* `doubao-seed-2.1-pro`
+* `doubao-seed-2.1-turbo`
 
 
 ### 2. Session Stickiness

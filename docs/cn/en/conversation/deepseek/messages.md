@@ -11,7 +11,11 @@ This endpoint provides an Anthropic Messages-compatible path. Actual behavior de
 **Supported models：**
 
 * `deepseek-v4-flash`
+* `deepseek-v4-flash-large`
 * `deepseek-v4-pro`
+* `deepseek-v4-pro-large`
+* `deepseek-v4.1-flash-large`
+* `deepseek-v4.1-flash-large2`
 
 
 ### 2. Session Stickiness

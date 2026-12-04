@@ -14,7 +14,15 @@ DashScope 在当前环境中提供的 Responses 协议能力。
 * `qwen3.5-plus`
 * `qwen3.6-flash`
 * `qwen3.6-plus`
+* `qwen3.6-plus-large2`
 * `qwen3.7-max`
+* `qwen3.7-plus`
+* `qwen3.7-plus-large2`
+* `qwen3.8-flash`
+* `qwen3.8-flash-large`
+* `qwen3.8-max-large2`
+* `qwen3.8-max-large3`
+* `qwen4-max-large`
 
 
 ### 2. 会话粘性说明

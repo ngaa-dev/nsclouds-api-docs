@@ -11,6 +11,12 @@ Z.AI 在当前环境中提供的 Responses 协议能力。
 **模型列表：**
 
 * `glm-4.7`
+* `glm-5.1-large`
+* `glm-5.3`
+* `glm-5.3-flash-large`
+* `glm-5.3-flashx-large`
+* `glm-5.3-large`
+* `glm-5.3-large2`
 
 
 ### 2. 会话粘性说明

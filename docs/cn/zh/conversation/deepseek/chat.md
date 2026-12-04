@@ -10,9 +10,12 @@ DeepSeek 在当前环境中提供的对话生成能力。
 
 **模型列表：**
 
-* `deepseek-v3.2`
 * `deepseek-v4-flash`
+* `deepseek-v4-flash-large`
 * `deepseek-v4-pro`
+* `deepseek-v4-pro-large`
+* `deepseek-v4.1-flash-large`
+* `deepseek-v4.1-flash-large2`
 
 
 ### 2. 会话粘性说明

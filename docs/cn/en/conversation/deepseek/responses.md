@@ -10,7 +10,12 @@ This endpoint provides an OpenAI-compatible Responses path. Actual parameter sup
 
 **Supported models：**
 
-* `deepseek-v3.2`
+* `deepseek-v4-flash`
+* `deepseek-v4-flash-large`
+* `deepseek-v4-pro`
+* `deepseek-v4-pro-large`
+* `deepseek-v4.1-flash-large`
+* `deepseek-v4.1-flash-large2`
 
 
 ### 2. Session Stickiness

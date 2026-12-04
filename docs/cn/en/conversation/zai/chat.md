@@ -15,6 +15,14 @@ This endpoint provides an OpenAI-compatible Chat Completions path. Actual parame
 * `glm-4.7`
 * `glm-5`
 * `glm-5.1`
+* `glm-5.1-large`
+* `glm-5.2`
+* `glm-5.3`
+* `glm-5.3-flash`
+* `glm-5.3-flash-large`
+* `glm-5.3-flashx-large`
+* `glm-5.3-large`
+* `glm-5.3-large2`
 
 
 ### 2. Session Stickiness

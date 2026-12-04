@@ -77,6 +77,7 @@ LANG_CONFIG = {
         "image_gen_root": "图像生成",
         "image_edit_root": "图像编辑",
         "audio_root": "音频转录",
+        "embeddings_root": "向量嵌入",
         "chat_leaf": "Chat Completions",
         "messages_leaf": "Messages",
         "responses_leaf": "Responses",
@@ -99,6 +100,7 @@ LANG_CONFIG = {
         "hint_gemini": "本接口提供与 Google Gemini 原生协议兼容的请求路径。",
         "hint_images": "本接口提供与 OpenAI Images 兼容的请求路径。不同厂家和模型的实际能力可能不同。",
         "hint_audio": "本接口提供与 OpenAI Audio Transcriptions 兼容的请求路径。不同厂家和模型的实际能力可能不同。",
+        "hint_embeddings": "本接口提供与 OpenAI Embeddings 兼容的请求路径。不同厂家和模型的实际参数支持范围可能不同。",
         "overview_chat": "{vendor} 在当前环境中提供的对话生成能力。",
         "overview_completions": "{vendor} 在当前环境中提供的文本补全能力。",
         "overview_messages": "{vendor} 在当前环境中提供的 Messages 协议能力。",
@@ -107,6 +109,7 @@ LANG_CONFIG = {
         "overview_image_generations": "{vendor} 在当前环境中提供的图像生成能力。",
         "overview_image_edits": "{vendor} 在当前环境中提供的图像编辑能力。",
         "overview_audio_transcriptions": "{vendor} 在当前环境中提供的音频转写能力。",
+        "overview_embeddings": "{vendor} 在当前环境中提供的向量嵌入能力。",
         "openapi_section": "### 2. 接口详情",
         "openapi_section_after_extra": "### 3. 接口详情",
         "overview_section": "### 1. 概述",
@@ -118,6 +121,7 @@ LANG_CONFIG = {
         "image_gen_root": "Image Generations",
         "image_edit_root": "Image Edits",
         "audio_root": "Audio Transcriptions",
+        "embeddings_root": "Embeddings",
         "chat_leaf": "Chat Completions",
         "messages_leaf": "Messages",
         "responses_leaf": "Responses",
@@ -141,6 +145,7 @@ LANG_CONFIG = {
         "hint_gemini": "This endpoint provides a Google Gemini native-compatible path.",
         "hint_images": "This endpoint provides an OpenAI-compatible Images path. Actual capabilities may vary by vendor and model.",
         "hint_audio": "This endpoint provides an OpenAI-compatible Audio Transcriptions path. Actual capabilities may vary by vendor and model.",
+        "hint_embeddings": "This endpoint provides an OpenAI-compatible Embeddings path. Actual parameter support may vary by vendor and model.",
         "overview_chat": "{vendor} exposes conversation capabilities in this environment.",
         "overview_completions": "{vendor} exposes text completion capabilities in this environment.",
         "overview_messages": "{vendor} exposes Messages protocol capabilities in this environment.",
@@ -149,6 +154,7 @@ LANG_CONFIG = {
         "overview_image_generations": "{vendor} exposes image generation capabilities in this environment.",
         "overview_image_edits": "{vendor} exposes image edit capabilities in this environment.",
         "overview_audio_transcriptions": "{vendor} exposes audio transcription capabilities in this environment.",
+        "overview_embeddings": "{vendor} exposes vector embedding capabilities in this environment.",
         "openapi_section": "### 2. API Details",
         "openapi_section_after_extra": "### 3. API Details",
         "overview_section": "### 1. Overview",
@@ -199,24 +205,18 @@ def load_model_records(env: str) -> list[ModelRecord]:
     for item in payload.get("data", []):
         info = item.get("model_info") or {}
         vendor = (info.get("original_provider") or "").strip().lower()
-        if not vendor:
+        model_name = (item.get("model_name") or "").strip()
+        if not vendor or not model_name or "/" in model_name:
             continue
         records.append(
             ModelRecord(
                 vendor=vendor,
-                model_name=item.get("model_name", ""),
+                model_name=model_name,
                 mode=info.get("mode") or "",
                 endpoints=tuple(info.get("supported_endpoints") or []),
             )
         )
     return records
-
-
-def display_model_name(vendor: str, model_name: str) -> str:
-    prefix = f"{vendor}/"
-    if model_name.startswith(prefix):
-        return model_name[len(prefix):]
-    return model_name
 
 
 def order_vendors(env: str, vendors: Iterable[str]) -> list[str]:
@@ -264,6 +264,9 @@ def build_env_index(env: str) -> dict:
     audio_vendors = order_vendors(
         env, {vendor for vendor, vendor_records in by_vendor.items() if any(has_endpoint(r, "/v1/audio/transcriptions") for r in vendor_records)}
     )
+    embedding_vendors = order_vendors(
+        env, {vendor for vendor, vendor_records in by_vendor.items() if any(has_endpoint(r, "/v1/embeddings") for r in vendor_records)}
+    )
 
     chat_capabilities: dict[str, list[str]] = {}
     for vendor in chat_vendors:
@@ -290,6 +293,7 @@ def build_env_index(env: str) -> dict:
         "image_gen_vendors": image_gen_vendors,
         "image_edit_vendors": image_edit_vendors,
         "audio_vendors": audio_vendors,
+        "embedding_vendors": embedding_vendors,
     }
 
 
@@ -314,9 +318,10 @@ def models_for_capability(env_index: dict, vendor: str, capability: str) -> list
             "image_generations": "/v1/images/generations",
             "image_edits": "/v1/images/edits",
             "audio_transcriptions": "/v1/audio/transcriptions",
+            "embeddings": "/v1/embeddings",
         }
         selected = (record for record in records if has_endpoint(record, endpoint_map[capability]))
-    return sorted({display_model_name(vendor, record.model_name) for record in selected if record.model_name})
+    return sorted({record.model_name for record in selected if record.model_name})
 
 
 def build_openapi_block(spec_vendor: str, env: str, lang: str, path: str, label: str) -> str:
@@ -352,6 +357,7 @@ def capability_title(capability: str, lang: str) -> str:
         "image_generations": cfg["image_gen_root"],
         "image_edits": cfg["image_edit_root"],
         "audio_transcriptions": cfg["audio_root"],
+        "embeddings": cfg["embeddings_root"],
     }[capability]
 
 
@@ -366,6 +372,7 @@ def capability_overview(capability: str, vendor: str, lang: str) -> str:
         "image_generations": "overview_image_generations",
         "image_edits": "overview_image_edits",
         "audio_transcriptions": "overview_audio_transcriptions",
+        "embeddings": "overview_embeddings",
     }[capability]
     return cfg[key].format(vendor=vendor_name(vendor))
 
@@ -381,6 +388,7 @@ def capability_hint(capability: str, lang: str) -> str:
         "image_generations": "hint_images",
         "image_edits": "hint_images",
         "audio_transcriptions": "hint_audio",
+        "embeddings": "hint_embeddings",
     }[capability]
     return cfg[key]
 
@@ -602,6 +610,7 @@ def openapi_path(capability: str) -> list[str]:
             "image_generations": "/v1/images/generations",
             "image_edits": "/v1/images/edits",
             "audio_transcriptions": "/v1/audio/transcriptions",
+            "embeddings": "/v1/embeddings",
         }[capability]
     ]
 
@@ -790,6 +799,21 @@ def render_env(env: str) -> None:
                         vendor,
                         "audio_transcriptions",
                         models_for_capability(env_index, vendor, "audio_transcriptions"),
+                    ),
+                )
+
+        if env_index["embedding_vendors"]:
+            summary_lines.extend(["", f"## {cfg['embeddings_root']}", ""])
+            for vendor in env_index["embedding_vendors"]:
+                summary_lines.append(f"* [{vendor_name(vendor)}](embeddings/{vendor}.md)")
+                write_text(
+                    base / "embeddings" / f"{vendor}.md",
+                    build_capability_page(
+                        env,
+                        lang,
+                        vendor,
+                        "embeddings",
+                        models_for_capability(env_index, vendor, "embeddings"),
                     ),
                 )
 

@@ -1,4 +1,4 @@
-"""Regression checks for provider-specific image documentation generation."""
+"""Regression checks for environment-specific OpenAPI generation."""
 
 import json
 import subprocess
@@ -9,6 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_PATHS = ("/v1/images/generations", "/v1/images/edits")
+EMBEDDING_PATH = "/v1/embeddings"
 ENV_MODEL_FILES = {
     "cn": ROOT / "scripts/data/cn_model_info.json",
     "global": ROOT / "scripts/data/global_model_info.json",
@@ -23,16 +24,21 @@ def read_yaml(path):
     ))
 
 
-def image_vendors(env):
+def capability_vendors(env, paths):
     payload = json.loads(ENV_MODEL_FILES[env].read_text(encoding="utf-8"))
     vendors = set()
     for item in payload.get("data", []):
         info = item.get("model_info") or {}
         vendor = (info.get("original_provider") or "").strip().lower()
+        model_name = (item.get("model_name") or "").strip()
         endpoints = info.get("supported_endpoints") or []
-        if vendor and any(path in endpoints for path in IMAGE_PATHS):
+        if vendor and model_name and "/" not in model_name and any(path in endpoints for path in paths):
             vendors.add(vendor)
     return vendors
+
+
+def image_vendors(env):
+    return capability_vendors(env, IMAGE_PATHS)
 
 
 class ImageTemplateTests(unittest.TestCase):
@@ -79,15 +85,40 @@ class ImageTemplateTests(unittest.TestCase):
     def test_openai_keeps_its_dedicated_image_operations(self):
         covered = set()
         for env, lang, vendor, spec in self.specs:
-            if vendor != "openai":
+            if vendor != "openai" or not any(path in spec["paths"] for path in IMAGE_PATHS):
                 continue
             template = read_yaml(ROOT / "docs/templates" / lang / "openapi/openai.yaml")
             for path in IMAGE_PATHS:
                 with self.subTest(env=env, lang=lang, path=path):
                     self.assertEqual(spec["paths"][path], template["paths"][path])
                     self.assertIn("gpt-image-2", json.dumps(spec["paths"][path]))
-            covered.add(lang)
-        self.assertEqual(covered, {"en", "zh"})
+            covered.add((env, lang))
+        expected = {
+            (env, lang)
+            for env in ("cn", "global")
+            for lang in ("en", "zh")
+            if "openai" in image_vendors(env)
+        }
+        self.assertEqual(covered, expected)
+
+    def test_embeddings_follow_the_model_endpoint_inventory(self):
+        covered = set()
+        for env, lang, vendor, spec in self.specs:
+            if EMBEDDING_PATH not in spec["paths"]:
+                continue
+            with self.subTest(env=env, lang=lang, vendor=vendor):
+                operation = spec["paths"][EMBEDDING_PATH]["post"]
+                self.assertEqual(operation["tags"], [f"embeddings_{vendor}"])
+                self.assertIn("CreateEmbeddingRequest", json.dumps(operation))
+                covered.add((env, lang, vendor))
+
+        expected = {
+            (env, lang, vendor)
+            for env in ("cn", "global")
+            for lang in ("en", "zh")
+            for vendor in capability_vendors(env, (EMBEDDING_PATH,))
+        }
+        self.assertEqual(covered, expected)
 
 
 if __name__ == "__main__":

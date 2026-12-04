@@ -11,6 +11,7 @@ This endpoint provides an Anthropic Messages-compatible path. Actual behavior de
 **Supported models：**
 
 * `MiniMax-M2.5`
+* `MiniMax-M3`
 
 
 ### 2. Session Stickiness

@@ -1,16 +1,22 @@
-# Xiaomi - Chat Completions
+# Z.AI - Messages
 
 ### 1. Overview
 
-Xiaomi exposes conversation capabilities in this environment.
+Z.AI exposes Messages protocol capabilities in this environment.
 
 {% hint style="success" %}
-This endpoint provides an OpenAI-compatible Chat Completions path. Actual parameter support may vary by vendor and model.
+This endpoint provides an Anthropic Messages-compatible path. Actual behavior depends on current supported capabilities.
 {% endhint %}
 
 **Supported models：**
 
-* `mimo-v2.5`
+* `glm-5.1-large`
+* `glm-5.3`
+* `glm-5.3-flash`
+* `glm-5.3-flash-large`
+* `glm-5.3-flashx-large`
+* `glm-5.3-large`
+* `glm-5.3-large2`
 
 
 ### 2. Session Stickiness
@@ -22,6 +28,6 @@ To ensure concurrent resource availability, the backend uses multi-account load 
 
 ### 3. API Details
 
-{% openapi-operation spec="xiaomi-en-cn" path="/v1/chat/completions" method="post" %}
-[OpenAPI Xiaomi](https://raw.githubusercontent.com/ngaa-dev/nsclouds-api-docs/main/docs/bundled/cn/en/xiaomi.bundled.yaml)
+{% openapi-operation spec="zai-en-cn" path="/v1/messages" method="post" %}
+[OpenAPI Z.AI](https://raw.githubusercontent.com/ngaa-dev/nsclouds-api-docs/main/docs/bundled/cn/en/zai.bundled.yaml)
 {% endopenapi-operation %}

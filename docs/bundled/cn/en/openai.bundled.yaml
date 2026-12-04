@@ -27,19 +27,19 @@ tags:
     x-page-title: Audio Transcriptions
     x-page-icon: microphone
     description: Audio transcription related APIs for transcribing audio files to text
-  - name: chat_completions_xiaomi
-    x-parent: chat_completions
-    x-page-title: Xiaomi
-    x-page-icon: brain
-    description: Xiaomi's chat completions API
+  - name: embeddings_openai
+    x-parent: embeddings
+    x-page-title: OpenAI
+    x-page-icon: database
+    description: OpenAI's embeddings API
 paths:
-  /v1/chat/completions:
+  /v1/embeddings:
     post:
       tags:
-        - chat_completions_xiaomi
-      summary: Create chat completion
-      description: Provides an OpenAI-compatible Chat Completions endpoint. Supported parameters and behavior may vary by model.
-      operationId: createChatCompletion_xiaomi
+        - embeddings_openai
+      summary: Create Embedding
+      description: Get vector representations for given inputs. Compatible with OpenAI's Embeddings API.
+      operationId: createEmbedding_openai
       security:
         - APIKeyHeader: []
       requestBody:
@@ -47,75 +47,95 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateChatCompletionRequest'
+              $ref: '#/components/schemas/CreateEmbeddingRequest'
             examples:
               default:
                 summary: Basic
-                description: A simple conversation example with system prompt and user message.
+                description: Generate embedding for a single string input.
                 value:
-                  model: mimo-v2.5
-                  messages:
-                    - role: system
-                      content: You are a helpful assistant.
-                    - role: user
-                      content: Hello!
-                  temperature: 1
-                  max_completion_tokens: 50
-                  'n': 1
-                  stream: false
-              streaming:
-                summary: Streaming
-                description: 'Enable streaming response by setting stream: true.'
+                  model: bge-m3
+                  input: The quick brown fox jumps over the lazy dog
+              multiple-inputs:
+                summary: Multiple Inputs
+                description: Generate embeddings for multiple string inputs.
                 value:
-                  model: mimo-v2.5
-                  messages:
-                    - role: system
-                      content: You are a helpful assistant.
-                    - role: user
-                      content: Tell me a story.
-                  temperature: 0.7
-                  max_completion_tokens: 100
-                  stream: true
+                  model: bge-m3
+                  input:
+                    - Hello world
+                    - OpenAI is amazing
+              base64-format:
+                summary: Base64 Format
+                description: Return embeddings in base64 encoding.
+                value:
+                  model: bge-m3
+                  input: Example text
+                  encoding_format: base64
+              with-dimensions:
+                summary: Specify Dimensions
+                description: Specify output dimensions.
+                value:
+                  model: bge-m3
+                  input: Example text
+                  dimensions: 256
       responses:
         '200':
-          description: Successful response
+          description: Success Response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChatCompletionResponse'
+                $ref: '#/components/schemas/EmbeddingResponse'
               examples:
                 default-response:
                   summary: Basic Response
-                  description: Response example corresponding to basic chat request.
+                  description: Basic response for single input.
                   value:
-                    id: chatcmpl-123
-                    object: chat.completion
-                    created: 1677652288
-                    model: mimo-v2.5
-                    choices:
-                      - index: 0
-                        message:
-                          role: assistant
-                          content: Hello there! How can I assist you today?
-                        finish_reason: stop
+                    object: list
+                    data:
+                      - object: embedding
+                        embedding:
+                          - -0.006929283495992422
+                          - -0.005336422007530928
+                          - -0.024047505110502243
+                        index: 0
+                    model: bge-m3
                     usage:
-                      prompt_tokens: 9
-                      completion_tokens: 12
-                      total_tokens: 21
-            text/event-stream:
-              schema:
-                type: string
-                description: 'Streaming response is returned in Server-Sent Events format, each event is a line of JSON data block starting with ''data: '', ending with ''data: [DONE]''.'
-              examples:
-                streaming-response:
-                  summary: Streaming Response Example
-                  description: Shows events sent continuously during streaming chat process.
-                  value: |
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"mimo-v2.5","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"mimo-v2.5","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"mimo-v2.5","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"mimo-v2.5","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
-                    data: [DONE]
+                      prompt_tokens: 8
+                      total_tokens: 8
+                multiple-inputs-response:
+                  summary: Multiple Inputs Response
+                  description: 'Response for multiple inputs, containing multiple embeddings.'
+                  value:
+                    object: list
+                    data:
+                      - object: embedding
+                        embedding:
+                          - 0.1
+                          - 0.2
+                          - 0.3
+                        index: 0
+                      - object: embedding
+                        embedding:
+                          - 0.4
+                          - 0.5
+                          - 0.6
+                        index: 1
+                    model: bge-m3
+                    usage:
+                      prompt_tokens: 6
+                      total_tokens: 6
+                base64-response:
+                  summary: Base64 Response
+                  description: Embeddings returned in base64 encoding.
+                  value:
+                    object: list
+                    data:
+                      - object: embedding
+                        embedding: YmFzZTY0X2VuY29kZWRfZGF0YQ==
+                        index: 0
+                    model: bge-m3
+                    usage:
+                      prompt_tokens: 2
+                      total_tokens: 2
         '400':
           $ref: '#/components/responses/ErrorResponse'
         '401':

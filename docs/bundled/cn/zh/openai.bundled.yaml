@@ -27,19 +27,19 @@ tags:
     x-page-title: 音频转录
     x-page-icon: microphone
     description: 音频转录相关的 API，将音频文件转录为文本
-  - name: chat_completions_xiaomi
-    x-parent: chat_completions
-    x-page-title: Xiaomi
-    x-page-icon: brain
-    description: Xiaomi 的对话生成 API
+  - name: embeddings_openai
+    x-parent: embeddings
+    x-page-title: OpenAI
+    x-page-icon: database
+    description: OpenAI 的向量嵌入 API
 paths:
-  /v1/chat/completions:
+  /v1/embeddings:
     post:
       tags:
-        - chat_completions_xiaomi
-      summary: 创建聊天补全
-      description: 提供与 OpenAI Chat Completions 兼容的对话接口。具体支持的参数和行为因模型而异。
-      operationId: createChatCompletion_xiaomi
+        - embeddings_openai
+      summary: 创建嵌入向量
+      description: 获取给定输入的向量表示。与 OpenAI 的 Embeddings API 兼容。
+      operationId: createEmbedding_openai
       security:
         - APIKeyHeader: []
       requestBody:
@@ -47,75 +47,95 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/CreateChatCompletionRequest'
+              $ref: '#/components/schemas/CreateEmbeddingRequest'
             examples:
               default:
                 summary: 基础
-                description: 一个简单的对话示例，包含系统提示和用户消息。
+                description: 对单个字符串输入生成嵌入向量。
                 value:
-                  model: mimo-v2.5
-                  messages:
-                    - role: system
-                      content: You are a helpful assistant.
-                    - role: user
-                      content: Hello!
-                  temperature: 1
-                  max_completion_tokens: 50
-                  'n': 1
-                  stream: false
-              streaming:
-                summary: 流式
-                description: '通过设置 stream: true 启用流式响应。'
+                  model: bge-m3
+                  input: The quick brown fox jumps over the lazy dog
+              multiple-inputs:
+                summary: 多输入
+                description: 对多个字符串输入生成嵌入向量。
                 value:
-                  model: mimo-v2.5
-                  messages:
-                    - role: system
-                      content: You are a helpful assistant.
-                    - role: user
-                      content: Tell me a story.
-                  temperature: 0.7
-                  max_completion_tokens: 100
-                  stream: true
+                  model: bge-m3
+                  input:
+                    - Hello world
+                    - OpenAI is amazing
+              base64-format:
+                summary: Base64 格式
+                description: 以 base64 编码返回嵌入向量。
+                value:
+                  model: bge-m3
+                  input: Example text
+                  encoding_format: base64
+              with-dimensions:
+                summary: 指定维度
+                description: 指定输出维度。
+                value:
+                  model: bge-m3
+                  input: Example text
+                  dimensions: 256
       responses:
         '200':
           description: 成功响应
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ChatCompletionResponse'
+                $ref: '#/components/schemas/EmbeddingResponse'
               examples:
                 default-response:
                   summary: 基础响应
-                  description: 对应基础聊天请求的响应示例。
+                  description: 对应单个输入的基础响应。
                   value:
-                    id: chatcmpl-123
-                    object: chat.completion
-                    created: 1677652288
-                    model: mimo-v2.5
-                    choices:
-                      - index: 0
-                        message:
-                          role: assistant
-                          content: Hello there! How can I assist you today?
-                        finish_reason: stop
+                    object: list
+                    data:
+                      - object: embedding
+                        embedding:
+                          - -0.006929283495992422
+                          - -0.005336422007530928
+                          - -0.024047505110502243
+                        index: 0
+                    model: bge-m3
                     usage:
-                      prompt_tokens: 9
-                      completion_tokens: 12
-                      total_tokens: 21
-            text/event-stream:
-              schema:
-                type: string
-                description: '流式响应以 Server-Sent Events 格式返回，每个事件是一行以 ''data: '' 开头的 JSON 数据块，最后以 ''data: [DONE]'' 结束。'
-              examples:
-                streaming-response:
-                  summary: 流式响应示例
-                  description: 展示流式聊天过程中陆续发送的事件。
-                  value: |
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"mimo-v2.5","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"mimo-v2.5","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"mimo-v2.5","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"mimo-v2.5","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
-                    data: [DONE]
+                      prompt_tokens: 8
+                      total_tokens: 8
+                multiple-inputs-response:
+                  summary: 多输入响应
+                  description: 对应多个输入的响应，包含多个嵌入向量。
+                  value:
+                    object: list
+                    data:
+                      - object: embedding
+                        embedding:
+                          - 0.1
+                          - 0.2
+                          - 0.3
+                        index: 0
+                      - object: embedding
+                        embedding:
+                          - 0.4
+                          - 0.5
+                          - 0.6
+                        index: 1
+                    model: bge-m3
+                    usage:
+                      prompt_tokens: 6
+                      total_tokens: 6
+                base64-response:
+                  summary: Base64 响应
+                  description: 嵌入向量以 base64 编码返回。
+                  value:
+                    object: list
+                    data:
+                      - object: embedding
+                        embedding: YmFzZTY0X2VuY29kZWRfZGF0YQ==
+                        index: 0
+                    model: bge-m3
+                    usage:
+                      prompt_tokens: 2
+                      total_tokens: 2
         '400':
           $ref: '#/components/responses/ErrorResponse'
         '401':

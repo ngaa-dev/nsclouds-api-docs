@@ -11,6 +11,14 @@ This endpoint provides an OpenAI-compatible Chat Completions path. Actual parame
 **Supported models：**
 
 * `kimi-k2.6`
+* `kimi-k2.7-code`
+* `kimi-k2.7-code-large`
+* `kimi-k3`
+* `kimi-k3-large2`
+* `kimi-k3-large4`
+* `kimi-k3-large5`
+* `kimi-k3-large6`
+* `kimi-k3.1-pro-large`
 
 
 ### 2. Session Stickiness
