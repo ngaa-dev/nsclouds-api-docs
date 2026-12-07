@@ -63,7 +63,7 @@ paths:
                 summary: Basic
                 description: A simple conversation example with system prompt and user message.
                 value:
-                  model: anthropic/claude-fable-5
+                  model: claude-fable-5
                   messages:
                     - role: system
                       content: You are a helpful assistant.
@@ -77,7 +77,7 @@ paths:
                 summary: Streaming
                 description: Enable streaming response by setting stream True.
                 value:
-                  model: anthropic/claude-fable-5
+                  model: claude-fable-5
                   messages:
                     - role: system
                       content: You are a helpful assistant.
@@ -90,7 +90,7 @@ paths:
                 summary: Image Input (Multimodal)
                 description: Use vision-enabled models to analyze images.
                 value:
-                  model: anthropic/claude-fable-5
+                  model: claude-fable-5
                   messages:
                     - role: user
                       content:
@@ -104,7 +104,7 @@ paths:
                 summary: Function Calling
                 description: Define tools (functions) and let the model decide whether to call them.
                 value:
-                  model: anthropic/claude-fable-5
+                  model: claude-fable-5
                   messages:
                     - role: user
                       content: What's the weather in Boston?
@@ -143,7 +143,7 @@ paths:
                     id: chatcmpl-02VKOdtBIb7RkHb97f0WePbsjjQkB
                     object: chat.completion
                     created: 1773222937
-                    model: anthropic/claude-fable-5
+                    model: claude-fable-5
                     choices:
                       - index: 0
                         message:
@@ -161,7 +161,7 @@ paths:
                     id: chatcmpl-789
                     object: chat.completion
                     created: 1677652300
-                    model: anthropic/claude-fable-5
+                    model: claude-fable-5
                     choices:
                       - index: 0
                         message:
@@ -179,7 +179,7 @@ paths:
                     id: chatcmpl-abc
                     object: chat.completion
                     created: 1677652310
-                    model: anthropic/claude-fable-5
+                    model: claude-fable-5
                     choices:
                       - index: 0
                         message:
@@ -204,7 +204,7 @@ paths:
                 streaming-response:
                   summary: Streaming Response Example
                   description: Shows events sent sequentially during streaming chat.
-                  value: "data: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hello! How are\",\"role\":\"assistant\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" you doing today? Is there anything I\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" can help you with?\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\U0001F60A\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"anthropic/claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}]}\ndata: [DONE]\n"
+                  value: "data: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hello! How are\",\"role\":\"assistant\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" you doing today? Is there anything I\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" can help you with?\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\U0001F60A\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}]}\ndata: [DONE]\n"
         '400':
           $ref: '#/components/responses/ErrorResponse'
         '401':
@@ -230,7 +230,7 @@ paths:
               default:
                 summary: Basic
                 value:
-                  model: anthropic/claude-fable-5
+                  model: claude-fable-5
                   messages:
                     - role: user
                       content: Hello
@@ -249,7 +249,7 @@ paths:
                     id: msg_123
                     type: message
                     role: assistant
-                    model: anthropic/claude-fable-5
+                    model: claude-fable-5
                     content:
                       - type: text
                         text: Hello! How can I help you today?
@@ -283,14 +283,14 @@ paths:
                 summary: Basic
                 description: A simple text-only Responses request.
                 value:
-                  model: anthropic/claude-fable-5-large3
+                  model: claude-fable-5-large3
                   input: Hello
                   stream: false
               streaming:
                 summary: Streaming
                 description: Enable semantic event streaming by setting stream to true.
                 value:
-                  model: anthropic/claude-fable-5-large3
+                  model: claude-fable-5-large3
                   input:
                     - role: user
                       content:
@@ -310,7 +310,7 @@ paths:
                   value:
                     id: resp_123
                     object: response
-                    model: anthropic/claude-fable-5-large3
+                    model: claude-fable-5-large3
                     output:
                       - id: msg_123
                         type: message
@@ -332,10 +332,10 @@ paths:
                   summary: Streaming Response Example
                   description: Shows a minimal sequence of semantic events emitted during Responses streaming.
                   value: |
-                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"anthropic/claude-fable-5-large3"}}
+                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"claude-fable-5-large3"}}
                     data: {"type":"response.output_text.delta","sequence_number":1,"item_id":"msg_123","output_index":0,"content_index":0,"delta":"Hello"}
                     data: {"type":"response.output_text.delta","sequence_number":2,"item_id":"msg_123","output_index":0,"content_index":0,"delta":" there!"}
-                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"anthropic/claude-fable-5-large3","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
+                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"claude-fable-5-large3","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
         '400':
           $ref: '#/components/responses/ErrorResponse'
         '401':

@@ -48,7 +48,7 @@ paths:
                 description: A simple conversation example with system prompt and
                   user message.
                 value:
-                  model: dashscope/qwen3.8-max
+                  model: qwen3.8-max
                   messages:
                   - role: system
                     content: You are a helpful assistant.
@@ -62,7 +62,7 @@ paths:
                 summary: Streaming
                 description: 'Enable streaming response by setting stream: true.'
                 value:
-                  model: dashscope/qwen3.8-max
+                  model: qwen3.8-max
                   messages:
                   - role: system
                     content: You are a helpful assistant.
@@ -86,7 +86,7 @@ paths:
                     id: chatcmpl-123
                     object: chat.completion
                     created: 1677652288
-                    model: dashscope/qwen3.8-max
+                    model: qwen3.8-max
                     choices:
                     - index: 0
                       message:
@@ -109,10 +109,10 @@ paths:
                   description: Shows events sent continuously during streaming chat
                     process.
                   value: |
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"dashscope/qwen3.8-max","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"dashscope/qwen3.8-max","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"dashscope/qwen3.8-max","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"dashscope/qwen3.8-max","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"qwen3.8-max","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"qwen3.8-max","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"qwen3.8-max","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"qwen3.8-max","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
                     data: [DONE]
         '400':
           "$ref": "#/components/responses/ErrorResponse"
@@ -139,7 +139,7 @@ paths:
               default:
                 summary: Basic
                 value:
-                  model: dashscope/qwen3.8-max
+                  model: qwen3.8-max
                   messages:
                   - role: user
                     content: Hello
@@ -158,7 +158,7 @@ paths:
                     id: msg_123
                     type: message
                     role: assistant
-                    model: dashscope/qwen3.8-max
+                    model: qwen3.8-max
                     content:
                     - type: text
                       text: Hello! How can I help you today?
@@ -193,7 +193,7 @@ paths:
                 summary: Basic
                 description: A simple text-only Responses request.
                 value:
-                  model: dashscope/qwen3.8-max
+                  model: qwen3.8-max
                   input: Hello
                   stream: false
               streaming:
@@ -201,7 +201,7 @@ paths:
                 description: Enable semantic event streaming by setting stream to
                   true.
                 value:
-                  model: dashscope/qwen3.8-max
+                  model: qwen3.8-max
                   input:
                   - role: user
                     content:
@@ -221,7 +221,7 @@ paths:
                   value:
                     id: resp_123
                     object: response
-                    model: dashscope/qwen3.8-max
+                    model: qwen3.8-max
                     output:
                     - id: msg_123
                       type: message
@@ -245,10 +245,10 @@ paths:
                   description: Shows a minimal sequence of semantic events emitted
                     during Responses streaming.
                   value: |
-                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"dashscope/qwen3.8-max"}}
+                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"qwen3.8-max"}}
                     data: {"type":"response.output_text.delta","sequence_number":1,"item_id":"msg_123","output_index":0,"content_index":0,"delta":"Hello"}
                     data: {"type":"response.output_text.delta","sequence_number":2,"item_id":"msg_123","output_index":0,"content_index":0,"delta":" there!"}
-                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"dashscope/qwen3.8-max","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
+                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"qwen3.8-max","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
         '400':
           "$ref": "#/components/responses/ErrorResponse"
         '401':
