@@ -240,6 +240,45 @@ paths:
                   - role: user
                     content: Hello
                   max_tokens: 128
+              streaming:
+                summary: Streaming
+                description: Enable Messages event streaming.
+                value:
+                  model: MiniMax-M3
+                  messages:
+                  - role: user
+                    content: Write a short greeting.
+                  max_tokens: 128
+                  stream: true
+              system_prompt:
+                summary: System Instructions
+                value:
+                  model: MiniMax-M3
+                  system: You are a concise technical assistant.
+                  messages:
+                  - role: user
+                    content: Explain semantic caching.
+                  max_tokens: 256
+              tool_calling:
+                summary: Tool Calling
+                value:
+                  model: MiniMax-M3
+                  messages:
+                  - role: user
+                    content: What is the weather in Hong Kong?
+                  max_tokens: 256
+                  tools:
+                  - name: get_weather
+                    description: Get current weather for a city.
+                    input_schema:
+                      type: object
+                      properties:
+                        city:
+                          type: string
+                      required:
+                      - city
+                  tool_choice:
+                    type: auto
       responses:
         '200':
           description: Success Response
@@ -262,6 +301,40 @@ paths:
                     usage:
                       input_tokens: 12
                       output_tokens: 9
+                tool_call:
+                  summary: Tool Call Response
+                  value:
+                    id: msg_456
+                    type: message
+                    role: assistant
+                    model: MiniMax-M3
+                    content:
+                    - type: tool_use
+                      id: toolu_123
+                      name: get_weather
+                      input:
+                        city: Hong Kong
+                    stop_reason: tool_use
+                    usage:
+                      input_tokens: 42
+                      output_tokens: 18
+            text/event-stream:
+              schema:
+                type: string
+                description: Messages streaming returns Server-Sent Events with typed
+                  payloads.
+              examples:
+                streaming-response:
+                  summary: Streaming Response
+                  value: |
+                    event: message_start
+                    data: {"type":"message_start","message":{"id":"msg_123","type":"message","role":"assistant","content":[],"model":"MiniMax-M3"}}
+
+                    event: content_block_delta
+                    data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Hello"}}
+
+                    event: message_stop
+                    data: {"type":"message_stop"}
         '400':
           "$ref": "#/components/responses/ErrorResponse"
         '401':
@@ -304,6 +377,63 @@ paths:
                     - type: input_text
                       text: Write a short welcome message for a new user.
                   stream: true
+              image_url_input:
+                summary: Image Input (URL)
+                description: Analyze an image from a public URL with a Responses-compatible
+                  multimodal payload.
+                value:
+                  model: MiniMax-M3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_text
+                      text: What is in this image?
+                    - type: input_image
+                      image_url: https://api.nga.gov/iiif/a2e6da57-3cd1-4235-b20e-95dcaefed6c8/full/!800,800/0/default.jpg
+                      detail: high
+                  stream: false
+              image_data_url_input:
+                summary: Image Input (Base64)
+                description: Analyze one or more inline image data URLs using input_image
+                  parts. PNG is shown as an example format.
+                value:
+                  model: MiniMax-M3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_text
+                      text: What's in this image?
+                    - type: input_image
+                      image_url: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=
+                  stream: false
+              file_url_input:
+                summary: File Input (URL)
+                description: Reference an external PDF or document URL as input_file.
+                value:
+                  model: MiniMax-M3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_file
+                      file_url: https://www.berkshirehathaway.com/letters/2024ltr.pdf
+                    - type: input_text
+                      text: Analyze the document and summarize the key points.
+                  stream: false
+              file_base64_input:
+                summary: File Input (Base64)
+                description: Send inline file data using filename plus a base64 data
+                  URL.
+                value:
+                  model: MiniMax-M3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_file
+                      filename: report.pdf
+                      file_data: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAyMDAgMjAwXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCA+PiA+PgplbmRvYmoKNCAwIG9iago8PCAvTGVuZ3RoIDQ0ID4+CnN0cmVhbQpCVAovRjEgMTIgVGYKNzIgNzIwIFRkCihIZWxsbyB3b3JsZCkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iagp0cmFpbGVyCjw8IC9TaXplIDUgL1Jvb3QgMSAwIFIgPj4KJSVFT0YK
+                    - type: input_text
+                      text: Extract the action items from this file.
+                  stream: false
       responses:
         '200':
           description: Success Response

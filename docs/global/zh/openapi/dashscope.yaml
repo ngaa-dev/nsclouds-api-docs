@@ -140,6 +140,45 @@ paths:
                   - role: user
                     content: Hello
                   max_tokens: 128
+              streaming:
+                summary: 流式
+                description: 启用 Messages 事件流返回。
+                value:
+                  model: qwen3.8-max
+                  messages:
+                  - role: user
+                    content: Write a short greeting.
+                  max_tokens: 128
+                  stream: true
+              system_prompt:
+                summary: 系统指令
+                value:
+                  model: qwen3.8-max
+                  system: You are a concise technical assistant.
+                  messages:
+                  - role: user
+                    content: Explain semantic caching.
+                  max_tokens: 256
+              tool_calling:
+                summary: 工具调用
+                value:
+                  model: qwen3.8-max
+                  messages:
+                  - role: user
+                    content: What is the weather in Hong Kong?
+                  max_tokens: 256
+                  tools:
+                  - name: get_weather
+                    description: Get current weather for a city.
+                    input_schema:
+                      type: object
+                      properties:
+                        city:
+                          type: string
+                      required:
+                      - city
+                  tool_choice:
+                    type: auto
       responses:
         '200':
           description: 成功响应
@@ -162,6 +201,39 @@ paths:
                     usage:
                       input_tokens: 12
                       output_tokens: 9
+                tool_call:
+                  summary: 工具调用响应
+                  value:
+                    id: msg_456
+                    type: message
+                    role: assistant
+                    model: qwen3.8-max
+                    content:
+                    - type: tool_use
+                      id: toolu_123
+                      name: get_weather
+                      input:
+                        city: Hong Kong
+                    stop_reason: tool_use
+                    usage:
+                      input_tokens: 42
+                      output_tokens: 18
+            text/event-stream:
+              schema:
+                type: string
+                description: Messages 流式返回使用带类型负载的 Server-Sent Events。
+              examples:
+                streaming-response:
+                  summary: 流式响应
+                  value: |
+                    event: message_start
+                    data: {"type":"message_start","message":{"id":"msg_123","type":"message","role":"assistant","content":[],"model":"qwen3.8-max"}}
+
+                    event: content_block_delta
+                    data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Hello"}}
+
+                    event: message_stop
+                    data: {"type":"message_stop"}
         '400':
           "$ref": "#/components/responses/ErrorResponse"
         '401':

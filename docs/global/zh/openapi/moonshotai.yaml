@@ -301,6 +301,60 @@ paths:
                     - type: input_text
                       text: Write a short welcome message for a new user.
                   stream: true
+              image_url_input:
+                summary: 图像输入（URL）
+                description: 使用公开图片 URL 按 Responses 多模态格式发起分析请求。
+                value:
+                  model: kimi-k3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_text
+                      text: What is in this image?
+                    - type: input_image
+                      image_url: https://api.nga.gov/iiif/a2e6da57-3cd1-4235-b20e-95dcaefed6c8/full/!800,800/0/default.jpg
+                      detail: high
+                  stream: false
+              image_data_url_input:
+                summary: 图像输入（base64）
+                description: 使用 input_image 内容片段分析一个或多个内联图片 data URL。这里以 PNG 格式为例。
+                value:
+                  model: kimi-k3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_text
+                      text: What's in this image?
+                    - type: input_image
+                      image_url: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=
+                  stream: false
+              file_url_input:
+                summary: 文件输入（URL）
+                description: 通过 input_file 引用外部 PDF 或文档 URL。
+                value:
+                  model: kimi-k3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_text
+                      text: Analyze the document and summarize the key points.
+                    - type: input_file
+                      file_url: https://www.berkshirehathaway.com/letters/2024ltr.pdf
+                  stream: false
+              file_base64_input:
+                summary: 文件输入（Base64）
+                description: 通过 filename 加 base64 data URL 直接内联传递文件内容。
+                value:
+                  model: kimi-k3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_file
+                      filename: report.pdf
+                      file_data: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAyMDAgMjAwXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCA+PiA+PgplbmRvYmoKNCAwIG9iago8PCAvTGVuZ3RoIDQ0ID4+CnN0cmVhbQpCVAovRjEgMTIgVGYKNzIgNzIwIFRkCihIZWxsbyB3b3JsZCkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iagp0cmFpbGVyCjw8IC9TaXplIDUgL1Jvb3QgMSAwIFIgPj4KJSVFT0YK
+                    - type: input_text
+                      text: Extract the action items from this file.
+                  stream: false
       responses:
         '200':
           description: 成功响应

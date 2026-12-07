@@ -10,6 +10,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE_PATHS = ("/v1/images/generations", "/v1/images/edits")
 EMBEDDING_PATH = "/v1/embeddings"
+RESPONSE_PATH = "/v1/responses"
+MESSAGES_PATH = "/v1/messages"
+FULL_RESPONSE_EXAMPLES = {
+    "default",
+    "streaming",
+    "image_url_input",
+    "image_data_url_input",
+    "file_url_input",
+    "file_base64_input",
+}
+FULL_RESPONSE_DETAILS = {
+    ("global", "en", vendor)
+    for vendor in ("anthropic", "google", "minimax", "moonshotai")
+} | {
+    ("global", "zh", vendor)
+    for vendor in ("anthropic", "google", "minimax", "moonshotai", "deepseek")
+}
+FULL_MESSAGE_DETAILS = {
+    ("global", lang, vendor)
+    for lang in ("en", "zh")
+    for vendor in ("google", "dashscope", "minimax", "zai")
+}
 ENV_MODEL_FILES = {
     "cn": ROOT / "scripts/data/cn_model_info.json",
     "global": ROOT / "scripts/data/global_model_info.json",
@@ -119,6 +141,61 @@ class ImageTemplateTests(unittest.TestCase):
             for vendor in capability_vendors(env, (EMBEDDING_PATH,))
         }
         self.assertEqual(covered, expected)
+
+    def test_full_responses_details_are_scoped_to_requested_global_pages(self):
+        covered = set()
+        for env, lang, vendor, spec in self.specs:
+            if vendor == "openai" or RESPONSE_PATH not in spec["paths"]:
+                continue
+            operation = spec["paths"][RESPONSE_PATH]["post"]
+            examples = set(operation["requestBody"]["content"]["application/json"]["examples"])
+            key = (env, lang, vendor)
+            with self.subTest(env=env, lang=lang, vendor=vendor):
+                if key in FULL_RESPONSE_DETAILS:
+                    self.assertEqual(examples, FULL_RESPONSE_EXAMPLES)
+                    covered.add(key)
+                else:
+                    self.assertEqual(examples, {"default", "streaming"})
+        self.assertEqual(covered, FULL_RESPONSE_DETAILS)
+
+    def test_full_messages_details_are_scoped_to_requested_global_pages(self):
+        covered = set()
+        for env, lang, vendor, spec in self.specs:
+            if MESSAGES_PATH not in spec["paths"]:
+                continue
+            operation = spec["paths"][MESSAGES_PATH]["post"]
+            content = operation["responses"]["200"]["content"]
+            examples = set(operation["requestBody"]["content"]["application/json"]["examples"])
+            key = (env, lang, vendor)
+            with self.subTest(env=env, lang=lang, vendor=vendor):
+                if key in FULL_MESSAGE_DETAILS:
+                    self.assertEqual(examples, {"default", "streaming", "system_prompt", "tool_calling"})
+                    self.assertIn("text/event-stream", content)
+                    covered.add(key)
+                else:
+                    self.assertEqual(examples, {"default"})
+                    self.assertNotIn("text/event-stream", content)
+        self.assertEqual(covered, FULL_MESSAGE_DETAILS)
+
+    def test_gemini_native_uses_documented_request_and_response_schemas(self):
+        google_specs = {
+            lang: spec
+            for env, lang, vendor, spec in self.specs
+            if env == "global" and vendor == "google"
+        }
+        self.assertEqual(set(google_specs), {"en", "zh"})
+        for lang, spec in google_specs.items():
+            for path in ("/v1/models/{model}:generateContent", "/v1/models/{model}:streamGenerateContent"):
+                with self.subTest(lang=lang, path=path):
+                    operation = spec["paths"][path]["post"]
+                    self.assertEqual(
+                        operation["requestBody"]["content"]["application/json"]["schema"]["$ref"],
+                        "#/components/schemas/GeminiGenerateContentRequest",
+                    )
+                    self.assertEqual(
+                        operation["responses"]["200"]["content"]["application/json"]["schema"]["$ref"],
+                        "#/components/schemas/GeminiGenerateContentResponse",
+                    )
 
 
 if __name__ == "__main__":

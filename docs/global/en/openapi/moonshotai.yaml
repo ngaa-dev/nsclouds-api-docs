@@ -308,6 +308,63 @@ paths:
                     - type: input_text
                       text: Write a short welcome message for a new user.
                   stream: true
+              image_url_input:
+                summary: Image Input (URL)
+                description: Analyze an image from a public URL with a Responses-compatible
+                  multimodal payload.
+                value:
+                  model: kimi-k3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_text
+                      text: What is in this image?
+                    - type: input_image
+                      image_url: https://api.nga.gov/iiif/a2e6da57-3cd1-4235-b20e-95dcaefed6c8/full/!800,800/0/default.jpg
+                      detail: high
+                  stream: false
+              image_data_url_input:
+                summary: Image Input (Base64)
+                description: Analyze one or more inline image data URLs using input_image
+                  parts. PNG is shown as an example format.
+                value:
+                  model: kimi-k3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_text
+                      text: What's in this image?
+                    - type: input_image
+                      image_url: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=
+                  stream: false
+              file_url_input:
+                summary: File Input (URL)
+                description: Reference an external PDF or document URL as input_file.
+                value:
+                  model: kimi-k3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_file
+                      file_url: https://www.berkshirehathaway.com/letters/2024ltr.pdf
+                    - type: input_text
+                      text: Analyze the document and summarize the key points.
+                  stream: false
+              file_base64_input:
+                summary: File Input (Base64)
+                description: Send inline file data using filename plus a base64 data
+                  URL.
+                value:
+                  model: kimi-k3
+                  input:
+                  - role: user
+                    content:
+                    - type: input_file
+                      filename: report.pdf
+                      file_data: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAyMDAgMjAwXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCA+PiA+PgplbmRvYmoKNCAwIG9iago8PCAvTGVuZ3RoIDQ0ID4+CnN0cmVhbQpCVAovRjEgMTIgVGYKNzIgNzIwIFRkCihIZWxsbyB3b3JsZCkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iagp0cmFpbGVyCjw8IC9TaXplIDUgL1Jvb3QgMSAwIFIgPj4KJSVFT0YK
+                    - type: input_text
+                      text: Extract the action items from this file.
+                  stream: false
       responses:
         '200':
           description: Success Response

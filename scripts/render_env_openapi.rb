@@ -98,6 +98,18 @@ CAPABILITY_CONFIG = {
 GEMINI_NATIVE_ENDPOINTS = CAPABILITY_CONFIG.fetch("gemini").fetch(:paths).freeze
 SHOW_TEXT_COMPLETIONS = false
 GEMINI_NATIVE_DETECTION_ENDPOINTS = GEMINI_NATIVE_ENDPOINTS.freeze
+FULL_RESPONSE_DETAILS = {
+  "global" => {
+    "en" => %w[anthropic google minimax moonshotai],
+    "zh" => %w[anthropic google minimax moonshotai deepseek],
+  },
+}.freeze
+FULL_MESSAGE_DETAILS = {
+  "global" => {
+    "en" => %w[google dashscope minimax zai],
+    "zh" => %w[google dashscope minimax zai],
+  },
+}.freeze
 
 
 def deep_copy(value)
@@ -351,6 +363,17 @@ def trim_generic_response_examples!(operation)
 end
 
 
+def trim_generic_message_examples!(operation)
+  request_examples = operation.dig("requestBody", "content", "application/json", "examples")
+  request_examples.select! { |name, _| name == "default" } if request_examples.is_a?(Hash)
+
+  response_content = operation.dig("responses", "200", "content")
+  json_examples = response_content&.dig("application/json", "examples")
+  json_examples.select! { |name, _| name == "default" } if json_examples.is_a?(Hash)
+  response_content&.delete("text/event-stream")
+end
+
+
 def operation_description(capability, vendor, lang)
   return nil if vendor == "openai"
 
@@ -382,7 +405,17 @@ def operation_description(capability, vendor, lang)
 end
 
 
-def rewrite_operation(operation, capability, vendor, example_model, source_vendor, lang)
+def full_response_details?(env, lang, vendor)
+  FULL_RESPONSE_DETAILS.dig(env, lang)&.include?(vendor)
+end
+
+
+def full_message_details?(env, lang, vendor)
+  FULL_MESSAGE_DETAILS.dig(env, lang)&.include?(vendor)
+end
+
+
+def rewrite_operation(operation, capability, vendor, example_model, source_vendor, lang, env)
   new_operation = deep_copy(operation)
   new_operation["tags"] = ["#{CAPABILITY_CONFIG.fetch(capability).fetch(:tag_name)}_#{vendor}"]
   if new_operation["operationId"]
@@ -393,7 +426,10 @@ def rewrite_operation(operation, capability, vendor, example_model, source_vendo
   openai_image_capability = vendor == "openai" && %w[image_generations image_edits].include?(capability)
   apply_example_model!(new_operation, example_model) unless openai_image_capability
   trim_generic_chat_examples!(new_operation) if capability == "chat" && source_vendor == "example"
-  trim_generic_response_examples!(new_operation) if capability == "responses" && vendor != "openai"
+  trim_generic_message_examples!(new_operation) if capability == "messages" && !full_message_details?(env, lang, vendor)
+  if capability == "responses" && vendor != "openai" && !full_response_details?(env, lang, vendor)
+    trim_generic_response_examples!(new_operation)
+  end
   if %w[image_generations image_edits].include?(capability) && source_vendor == "example"
     # A shared template's streaming example does not establish provider support.
     new_operation.dig("responses", "200", "content")&.delete("text/event-stream")
@@ -402,11 +438,11 @@ def rewrite_operation(operation, capability, vendor, example_model, source_vendo
 end
 
 
-def extract_path_object(lang, source_vendor, path, capability, vendor, example_model)
+def extract_path_object(lang, source_vendor, path, capability, vendor, example_model, env)
   source_path = source_specs(lang).fetch(source_vendor).fetch("paths").fetch(path)
   rewritten = {}
   source_path.each do |method, operation|
-    rewritten[method] = rewrite_operation(operation, capability, vendor, example_model, source_vendor, lang)
+    rewritten[method] = rewrite_operation(operation, capability, vendor, example_model, source_vendor, lang, env)
   end
   rewritten
 end
@@ -447,7 +483,7 @@ def capabilities_for_env(env)
 end
 
 
-def build_vendor_spec(lang, vendor, capabilities, example_models)
+def build_vendor_spec(lang, vendor, capabilities, example_models, env)
   base_spec = deep_copy(source_specs(lang).fetch("openai"))
   spec = {
     "openapi" => base_spec.fetch("openapi"),
@@ -465,7 +501,7 @@ def build_vendor_spec(lang, vendor, capabilities, example_models)
     spec["tags"] << vendor_tag(capability, vendor, lang)
     example_model = example_models.dig(vendor, capability)
     capability_paths(capability).each do |path|
-      spec["paths"][path] = extract_path_object(lang, source_vendor, path, capability, vendor, example_model)
+      spec["paths"][path] = extract_path_object(lang, source_vendor, path, capability, vendor, example_model, env)
     end
   end
 
@@ -503,7 +539,7 @@ def render_openapi(env, output_root)
     public_caps.each do |vendor, capabilities|
       next if capabilities.empty?
 
-      spec = build_vendor_spec(lang, vendor, capabilities, example_models)
+      spec = build_vendor_spec(lang, vendor, capabilities, example_models, env)
       File.write(File.join(lang_root, "#{vendor}.yaml"), YAML.dump(spec))
     end
   end

@@ -340,6 +340,45 @@ paths:
                     - role: user
                       content: Hello
                   max_tokens: 128
+              streaming:
+                summary: Streaming
+                description: Enable Messages event streaming.
+                value:
+                  model: gemini-2.5-flash
+                  messages:
+                    - role: user
+                      content: Write a short greeting.
+                  max_tokens: 128
+                  stream: true
+              system_prompt:
+                summary: System Instructions
+                value:
+                  model: gemini-2.5-flash
+                  system: You are a concise technical assistant.
+                  messages:
+                    - role: user
+                      content: Explain semantic caching.
+                  max_tokens: 256
+              tool_calling:
+                summary: Tool Calling
+                value:
+                  model: gemini-2.5-flash
+                  messages:
+                    - role: user
+                      content: What is the weather in Hong Kong?
+                  max_tokens: 256
+                  tools:
+                    - name: get_weather
+                      description: Get current weather for a city.
+                      input_schema:
+                        type: object
+                        properties:
+                          city:
+                            type: string
+                        required:
+                          - city
+                  tool_choice:
+                    type: auto
       responses:
         '200':
           description: Success Response
@@ -362,6 +401,39 @@ paths:
                     usage:
                       input_tokens: 12
                       output_tokens: 9
+                tool_call:
+                  summary: Tool Call Response
+                  value:
+                    id: msg_456
+                    type: message
+                    role: assistant
+                    model: gemini-2.5-flash
+                    content:
+                      - type: tool_use
+                        id: toolu_123
+                        name: get_weather
+                        input:
+                          city: Hong Kong
+                    stop_reason: tool_use
+                    usage:
+                      input_tokens: 42
+                      output_tokens: 18
+            text/event-stream:
+              schema:
+                type: string
+                description: Messages streaming returns Server-Sent Events with typed payloads.
+              examples:
+                streaming-response:
+                  summary: Streaming Response
+                  value: |
+                    event: message_start
+                    data: {"type":"message_start","message":{"id":"msg_123","type":"message","role":"assistant","content":[],"model":"gemini-2.5-flash"}}
+
+                    event: content_block_delta
+                    data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Hello"}}
+
+                    event: message_stop
+                    data: {"type":"message_stop"}
         '400':
           $ref: '#/components/responses/ErrorResponse'
         '401':
@@ -389,8 +461,7 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              additionalProperties: true
+              $ref: '#/components/schemas/GeminiGenerateContentRequest'
             examples:
               default:
                 summary: Basic
@@ -399,14 +470,38 @@ paths:
                     - role: user
                       parts:
                         - text: Hello
+              image_input:
+                summary: Image Input
+                description: Send text and inline image data in one native Gemini request.
+                value:
+                  contents:
+                    - role: user
+                      parts:
+                        - text: What is in this image?
+                        - inlineData:
+                            mimeType: image/png
+                            data: iVBORw0KGgoAAAANSUhEUgAAAAEAAAAB...
+              generation_config:
+                summary: Generation Configuration
+                value:
+                  systemInstruction:
+                    parts:
+                      - text: You are a concise assistant.
+                  contents:
+                    - role: user
+                      parts:
+                        - text: Explain semantic caching.
+                  generationConfig:
+                    temperature: 0.2
+                    maxOutputTokens: 256
+                    responseMimeType: text/plain
       responses:
         '200':
           description: Success Response
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties: true
+                $ref: '#/components/schemas/GeminiGenerateContentResponse'
               examples:
                 default:
                   summary: Basic Response
@@ -418,6 +513,10 @@ paths:
                             - text: Hello! How can I help you today?
                         finishReason: STOP
                     modelVersion: gemini-2.5-flash
+                    usageMetadata:
+                      promptTokenCount: 2
+                      candidatesTokenCount: 9
+                      totalTokenCount: 11
         '400':
           $ref: '#/components/responses/ErrorResponse'
         '401':
@@ -445,8 +544,7 @@ paths:
         content:
           application/json:
             schema:
-              type: object
-              additionalProperties: true
+              $ref: '#/components/schemas/GeminiGenerateContentRequest'
             examples:
               default:
                 summary: Streaming
@@ -461,8 +559,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties: true
+                $ref: '#/components/schemas/GeminiGenerateContentResponse'
               examples:
                 default:
                   summary: Basic Response
