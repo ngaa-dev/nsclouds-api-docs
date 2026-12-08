@@ -70,13 +70,6 @@ paths:
                   model: bge-m3
                   input: Example text
                   encoding_format: base64
-              with-dimensions:
-                summary: 指定维度
-                description: 指定输出维度。
-                value:
-                  model: bge-m3
-                  input: Example text
-                  dimensions: 256
       responses:
         '200':
           description: 成功响应

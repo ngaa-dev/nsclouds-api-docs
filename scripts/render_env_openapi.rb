@@ -99,10 +99,9 @@ GEMINI_NATIVE_ENDPOINTS = CAPABILITY_CONFIG.fetch("gemini").fetch(:paths).freeze
 SHOW_TEXT_COMPLETIONS = false
 GEMINI_NATIVE_DETECTION_ENDPOINTS = GEMINI_NATIVE_ENDPOINTS.freeze
 FULL_RESPONSE_DETAILS = {
-  "global" => {
-    "en" => %w[anthropic google minimax moonshotai],
-    "zh" => %w[anthropic google minimax moonshotai deepseek],
-  },
+  # Keep both languages aligned. DeepSeek image/file examples remain unpublished
+  # until gateway support is verified; a shared protocol template is not evidence.
+  "global" => %w[anthropic google minimax moonshotai],
 }.freeze
 FULL_MESSAGE_DETAILS = {
   "global" => {
@@ -405,8 +404,8 @@ def operation_description(capability, vendor, lang)
 end
 
 
-def full_response_details?(env, lang, vendor)
-  FULL_RESPONSE_DETAILS.dig(env, lang)&.include?(vendor)
+def full_response_details?(env, vendor)
+  FULL_RESPONSE_DETAILS[env]&.include?(vendor)
 end
 
 
@@ -425,9 +424,15 @@ def rewrite_operation(operation, capability, vendor, example_model, source_vendo
   new_operation["description"] = description if description
   openai_image_capability = vendor == "openai" && %w[image_generations image_edits].include?(capability)
   apply_example_model!(new_operation, example_model) unless openai_image_capability
+  # BGE-M3's recorded 1024-dimensional output does not establish support for
+  # requesting a different size through the gateway.
+  if capability == "embeddings" && example_model == "bge-m3"
+    examples = new_operation.dig("requestBody", "content", "application/json", "examples")
+    examples&.reject! { |_, example| example.dig("value", "dimensions") }
+  end
   trim_generic_chat_examples!(new_operation) if capability == "chat" && source_vendor == "example"
   trim_generic_message_examples!(new_operation) if capability == "messages" && !full_message_details?(env, lang, vendor)
-  if capability == "responses" && vendor != "openai" && !full_response_details?(env, lang, vendor)
+  if capability == "responses" && vendor != "openai" && !full_response_details?(env, vendor)
     trim_generic_response_examples!(new_operation)
   end
   if %w[image_generations image_edits].include?(capability) && source_vendor == "example"

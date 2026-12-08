@@ -25,7 +25,7 @@ FULL_RESPONSE_DETAILS = {
     for vendor in ("anthropic", "google", "minimax", "moonshotai")
 } | {
     ("global", "zh", vendor)
-    for vendor in ("anthropic", "google", "minimax", "moonshotai", "deepseek")
+    for vendor in ("anthropic", "google", "minimax", "moonshotai")
 }
 FULL_MESSAGE_DETAILS = {
     ("global", lang, vendor)
@@ -141,6 +141,39 @@ class ImageTemplateTests(unittest.TestCase):
             for vendor in capability_vendors(env, (EMBEDDING_PATH,))
         }
         self.assertEqual(covered, expected)
+
+    def test_deepseek_responses_only_publish_text_examples_in_both_languages(self):
+        examples_by_env = {}
+        for env, lang, vendor, spec in self.specs:
+            if vendor != "deepseek" or RESPONSE_PATH not in spec["paths"]:
+                continue
+            examples = spec["paths"][RESPONSE_PATH]["post"]["requestBody"]["content"]["application/json"]["examples"]
+            with self.subTest(env=env, lang=lang):
+                self.assertEqual(set(examples), {"default", "streaming"})
+                for example in examples.values():
+                    value = example["value"]
+                    self.assertNotIn("input_image", json.dumps(value))
+                    self.assertNotIn("input_file", json.dumps(value))
+            examples_by_env.setdefault(env, {})[lang] = {
+                name: example["value"] for name, example in examples.items()
+            }
+        self.assertIn("global", examples_by_env)
+        for env, examples in examples_by_env.items():
+            self.assertEqual(examples["en"], examples["zh"], env)
+
+    def test_bge_m3_does_not_inherit_adjustable_dimensions(self):
+        covered = set()
+        for env, lang, vendor, spec in self.specs:
+            if EMBEDDING_PATH not in spec["paths"]:
+                continue
+            examples = spec["paths"][EMBEDDING_PATH]["post"]["requestBody"]["content"]["application/json"]["examples"]
+            for example in examples.values():
+                value = example["value"]
+                if value.get("model") == "bge-m3":
+                    with self.subTest(env=env, lang=lang, vendor=vendor):
+                        self.assertNotIn("dimensions", value)
+                    covered.add((env, lang))
+        self.assertTrue({("cn", "en"), ("cn", "zh")} <= covered)
 
     def test_full_responses_details_are_scoped_to_requested_global_pages(self):
         covered = set()
