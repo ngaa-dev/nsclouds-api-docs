@@ -32,18 +32,17 @@
 - `docs/{cn,global}/{en,zh}/` 和 `docs/bundled/` 是生成结果，应通过脚本重建；两个环境根目录下的 `gitbook-docs.yaml` 是手工维护的站点配置。
 - 左侧导航、厂家显隐、能力显隐，统一由 `scripts/data/global_model_info.json` / `scripts/data/cn_model_info.json` 决定。
 - 公开能力必须按 `model_info.supported_endpoints` 判定，不按 `mode` 单独猜测。
-- `model_name` 中包含 `/` 的供应商前缀别名不进入公开文档或 OpenAPI 示例；文档只展示无前缀的公开模型名。
 - `Text Completions` 当前通过生成脚本开关隐藏；如需恢复，再让其跟随 `/v1/chat/completions` 展示。
-- `Messages`、`Responses`、`Gemini Native`、`Embeddings` 只在 `supported_endpoints` 命中时展示。
+- `Messages`、`Responses`、`Gemini Native` 只在 `supported_endpoints` 命中时展示。
 - 国内与国际环境分别只展示各自真实公开可用的厂家与能力。
 
 ## GitBook 导航与路径约定
 
 - 站点级 Git Sync 配置按环境存放：国际站使用 `docs/global/gitbook-docs.yaml`，Project directory 为 `./docs/global`；国内站使用 `docs/cn/gitbook-docs.yaml`，Project directory 为 `./docs/cn`。仓库根目录不放站点配置。
 - 配置内的 `content.directory` 使用 `./en`、`./zh`，相对于各站点的 Project directory 解析；`path` 是站点 URL 的 Slug，不是仓库目录，不应随文件搬迁修改。
-- 四个版本统一使用 `SUMMARY.md` 中的 `##` 分组标题：概况、对话接口、图像生成、图像编辑、音频转录、向量嵌入；英文使用对应英文标题。没有公开模型的能力分组不生成。
+- 四个版本统一使用 `SUMMARY.md` 中的 `##` 分组标题：概况、对话接口、图像生成、图像编辑、音频转录；英文使用对应英文标题。
 - 分组下直接列出厂家，对话厂家的接口作为子页面，不再增加可点击的分类父页面。
-- 中英文采用相同英文目录：`conversation`、`image-generations`、`image-edits`、`audio-transcriptions`、`embeddings`。
+- 中英文采用相同英文目录：`conversation`、`image-generations`、`image-edits`、`audio-transcriptions`。
 - 厂家目录使用内部标识，例如 `moonshotai`、`zai`；导航显示名称仍为 Moonshot AI、Z.AI。
 - 厂家页面入口使用实际存在的 `README.md`，仅环境/语言根目录使用 `SUMMARY.md` 定义导航；分组标题没有对应分类入口页。
 - `docs/templates/{en,zh}/README.md` 是首页模板，`docs/templates/{en,zh}/openapi/` 是协议模板。接口 Markdown 直接由生成器创建，不再保留旧接口页面模板。
@@ -153,14 +152,13 @@ python3 scripts/sync_gitbook_openapi.py --env global --lang en --vendor dashscop
 
 - 厂家归属看 `original_provider`
 - 页面和导航能力看 `supported_endpoints`
-- 模型名包含 `/` 的供应商前缀别名会被生成器跳过
 
 ### 2. 判断是否需要改模板
 
 以下情况通常不需要新增模板文件：
 
 - 只是模型上下架
-- 只是某个厂家新增或减少 `chat/messages/responses/images/audio/embeddings` 能力
+- 只是某个厂家新增或减少 `chat/messages/responses/images/audio` 能力
 - 新厂家复用已有兼容协议
 
 以下情况需要改模板或脚本：

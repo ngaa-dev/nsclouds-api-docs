@@ -51,7 +51,7 @@ paths:
                 summary: 基础
                 description: 一个简单的对话补全示例。
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   messages:
                   - role: user
                     content: Hello!
@@ -63,7 +63,7 @@ paths:
                 summary: 流式
                 description: '通过设置 stream: true 启用流式响应。'
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   messages:
                   - role: user
                     content: Hello!
@@ -72,7 +72,7 @@ paths:
                 summary: 图像输入（多模态）
                 description: 使用支持视觉的模型分析图像。
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   messages:
                   - role: user
                     content:
@@ -86,7 +86,7 @@ paths:
                 summary: 函数调用
                 description: 定义工具（函数）并让模型决定是否调用。
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   messages:
                   - role: user
                     content: What is the weather in Boston?
@@ -125,7 +125,7 @@ paths:
                     id: '021772864435690b7e0a86771f3aae54bdc5a127ef95baa9c2b48'
                     object: chat.completion
                     created: 1772864438
-                    model: doubao-seed-2-0-pro-260215
+                    model: doubao-seed-2-0-lite-260215
                     choices:
                     - index: 0
                       message:
@@ -146,7 +146,7 @@ paths:
                     id: '021772864507442454c0d8025bd4547674d07aeb10e65a37260a1'
                     object: chat.completion
                     created: 1772864518
-                    model: doubao-seed-2-0-pro-260215
+                    model: doubao-seed-2-0-lite-260215
                     choices:
                     - index: 0
                       message:
@@ -176,7 +176,7 @@ paths:
                     id: '02177286456308318cc8b35e794a1d5ce66758b690d3ae1fd30df'
                     object: chat.completion
                     created: 1772864571
-                    model: doubao-seed-2-0-pro-260215
+                    model: doubao-seed-2-0-lite-260215
                     choices:
                     - index: 0
                       message:
@@ -224,10 +224,10 @@ paths:
                   summary: 流式响应示例
                   description: 展示流式聊天过程中陆续发送的事件。
                   value: |
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-pro-260215","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-pro-260215","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-pro-260215","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-pro-260215","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-lite-260215","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-lite-260215","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-lite-260215","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-lite-260215","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
                     data: [DONE]
         '400':
           "$ref": "#/components/responses/ErrorResponse"
@@ -255,14 +255,14 @@ paths:
                 summary: 基础
                 description: 一个纯文本的基础 Responses 请求示例。
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   input: Hello
                   stream: false
               streaming:
                 summary: 流式
                 description: '通过设置 stream: true 启用语义化事件流返回。'
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   input:
                   - role: user
                     content:
@@ -282,7 +282,7 @@ paths:
                   value:
                     id: resp_123
                     object: response
-                    model: doubao-seed-2-0-pro-260215
+                    model: doubao-seed-2-0-lite-260215
                     output:
                     - id: msg_123
                       type: message
@@ -304,10 +304,10 @@ paths:
                   summary: 流式响应示例
                   description: 展示 Responses 流式调用期间的最小事件序列。
                   value: |
-                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"doubao-seed-2-0-pro-260215"}}
+                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"doubao-seed-2-0-lite-260215"}}
                     data: {"type":"response.output_text.delta","sequence_number":1,"item_id":"msg_123","output_index":0,"content_index":0,"delta":"Hello"}
                     data: {"type":"response.output_text.delta","sequence_number":2,"item_id":"msg_123","output_index":0,"content_index":0,"delta":" there!"}
-                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"doubao-seed-2-0-pro-260215","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
+                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"doubao-seed-2-0-lite-260215","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
         '400':
           "$ref": "#/components/responses/ErrorResponse"
         '401':

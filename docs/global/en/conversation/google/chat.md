@@ -10,19 +10,12 @@ This endpoint provides an OpenAI-compatible Chat Completions path. Actual parame
 
 **Supported models：**
 
+* `gemini-3-flash-preview`
 * `gemini-3.1-flash-lite-preview`
 * `gemini-3.1-pro-preview`
-* `gemini-4-argon-gcp`
 
 
-### 2. Session Stickiness
-
-{% hint style="info" %}
-To ensure concurrent resource availability, the backend uses multi-account load balancing. To improve cache hit rates in multi-turn conversation mode, include the HTTP request header X-Session-Id with a random string in your request, keeping it unchanged within the same session. The platform will preferentially route requests to the same backend account.
-{% endhint %}
-
-
-### 3. API Details
+### 2. API Details
 
 {% openapi-operation spec="google-en-global" path="/v1/chat/completions" method="post" %}
 [OpenAPI Google](https://raw.githubusercontent.com/ngaa-dev/nsclouds-api-docs/main/docs/bundled/global/en/google.bundled.yaml)

@@ -52,7 +52,7 @@ paths:
                 summary: Basic
                 description: A simple chat completion example.
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   messages:
                   - role: user
                     content: Hello!
@@ -64,7 +64,7 @@ paths:
                 summary: Streaming
                 description: 'Enable streaming response by setting stream: true.'
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   messages:
                   - role: user
                     content: Hello!
@@ -73,7 +73,7 @@ paths:
                 summary: Image Input (Multimodal)
                 description: Use vision-enabled model to analyze images.
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   messages:
                   - role: user
                     content:
@@ -88,7 +88,7 @@ paths:
                 description: Define tools (functions) and let the model decide whether
                   to call them.
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   messages:
                   - role: user
                     content: What is the weather in Boston?
@@ -128,7 +128,7 @@ paths:
                     id: '021772864435690b7e0a86771f3aae54bdc5a127ef95baa9c2b48'
                     object: chat.completion
                     created: 1772864438
-                    model: doubao-seed-2-0-pro-260215
+                    model: doubao-seed-2-0-lite-260215
                     choices:
                     - index: 0
                       message:
@@ -154,7 +154,7 @@ paths:
                     id: '021772864507442454c0d8025bd4547674d07aeb10e65a37260a1'
                     object: chat.completion
                     created: 1772864518
-                    model: doubao-seed-2-0-pro-260215
+                    model: doubao-seed-2-0-lite-260215
                     choices:
                     - index: 0
                       message:
@@ -207,7 +207,7 @@ paths:
                     id: '02177286456308318cc8b35e794a1d5ce66758b690d3ae1fd30df'
                     object: chat.completion
                     created: 1772864571
-                    model: doubao-seed-2-0-pro-260215
+                    model: doubao-seed-2-0-lite-260215
                     choices:
                     - index: 0
                       message:
@@ -257,10 +257,10 @@ paths:
                   description: Shows events sent continuously during streaming chat
                     process.
                   value: |
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-pro-260215","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-pro-260215","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-pro-260215","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-pro-260215","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-lite-260215","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-lite-260215","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-lite-260215","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"doubao-seed-2-0-lite-260215","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
                     data: [DONE]
         '400':
           "$ref": "#/components/responses/ErrorResponse"
@@ -289,7 +289,7 @@ paths:
                 summary: Basic
                 description: A simple text-only Responses request.
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   input: Hello
                   stream: false
               streaming:
@@ -297,7 +297,7 @@ paths:
                 description: Enable semantic event streaming by setting stream to
                   true.
                 value:
-                  model: doubao-seed-2-0-pro-260215
+                  model: doubao-seed-2-0-lite-260215
                   input:
                   - role: user
                     content:
@@ -317,7 +317,7 @@ paths:
                   value:
                     id: resp_123
                     object: response
-                    model: doubao-seed-2-0-pro-260215
+                    model: doubao-seed-2-0-lite-260215
                     output:
                     - id: msg_123
                       type: message
@@ -341,10 +341,10 @@ paths:
                   description: Shows a minimal sequence of semantic events emitted
                     during Responses streaming.
                   value: |
-                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"doubao-seed-2-0-pro-260215"}}
+                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"doubao-seed-2-0-lite-260215"}}
                     data: {"type":"response.output_text.delta","sequence_number":1,"item_id":"msg_123","output_index":0,"content_index":0,"delta":"Hello"}
                     data: {"type":"response.output_text.delta","sequence_number":2,"item_id":"msg_123","output_index":0,"content_index":0,"delta":" there!"}
-                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"doubao-seed-2-0-pro-260215","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
+                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"doubao-seed-2-0-lite-260215","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
         '400':
           "$ref": "#/components/responses/ErrorResponse"
         '401':

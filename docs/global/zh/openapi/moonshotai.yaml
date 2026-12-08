@@ -20,11 +20,6 @@ tags:
   x-page-title: Moonshot AI
   x-page-icon: brain
   description: Moonshot AI 的 Messages 协议 API
-- name: responses_moonshotai
-  x-parent: chat_completions
-  x-page-title: Moonshot AI
-  x-page-icon: brain
-  description: Moonshot AI 的 Responses 协议 API
 paths:
   "/v1/chat/completions":
     post:
@@ -46,7 +41,7 @@ paths:
                 summary: 基础
                 description: 一个简单的对话示例，包含系统提示和用户消息。
                 value:
-                  model: kimi-k3
+                  model: moonshotai/kimi-k2.6
                   messages:
                   - role: system
                     content: You are a helpful assistant.
@@ -60,7 +55,7 @@ paths:
                 summary: 流式
                 description: '通过设置 stream: true 启用流式响应。'
                 value:
-                  model: kimi-k3
+                  model: moonshotai/kimi-k2.6
                   messages:
                   - role: system
                     content: You are a helpful assistant.
@@ -73,7 +68,7 @@ paths:
                 summary: 图像输入（多模态）
                 description: 使用支持视觉的模型分析图像。
                 value:
-                  model: kimi-k3
+                  model: moonshotai/kimi-k2.6
                   messages:
                   - role: user
                     content:
@@ -87,7 +82,7 @@ paths:
                 summary: 函数调用
                 description: 定义工具（函数）并让模型决定是否调用。
                 value:
-                  model: kimi-k3
+                  model: moonshotai/kimi-k2.6
                   messages:
                   - role: user
                     content: What's the weather in Boston?
@@ -126,7 +121,7 @@ paths:
                     id: chatcmpl-8415e78a-7989-99de-9e4f-2b0ec895f35f
                     object: chat.completion
                     created: 1773224824
-                    model: kimi-k3
+                    model: moonshotai/kimi-k2.6
                     choices:
                     - index: 0
                       message:
@@ -151,7 +146,7 @@ paths:
                     id: chatcmpl-789
                     object: chat.completion
                     created: 1677652300
-                    model: kimi-k3
+                    model: moonshotai/kimi-k2.6
                     choices:
                     - index: 0
                       message:
@@ -170,7 +165,7 @@ paths:
                     id: chatcmpl-abc
                     object: chat.completion
                     created: 1677652310
-                    model: kimi-k3
+                    model: moonshotai/kimi-k2.6
                     choices:
                     - index: 0
                       message:
@@ -197,17 +192,17 @@ paths:
                   summary: 流式响应示例
                   description: 展示流式聊天过程中陆续发送的事件。
                   value: |
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":"Hello","role":"assistant"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" there"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":"!"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" How"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" can"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" I"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" help"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" you"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":" today"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"index":0,"delta":{"content":"?"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
-                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"kimi-k3","choices":[{"finish_reason":"stop","index":0,"delta":{}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":"Hello","role":"assistant"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" there"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":"!"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" How"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" can"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" I"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" help"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" you"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":" today"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"index":0,"delta":{"content":"?"}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
+                    data: {"id":"chatcmpl-907c71cf-c857-907c-bfd4-238a07d3888f","object":"chat.completion.chunk","created":1773224832,"model":"moonshotai/kimi-k2.6","choices":[{"finish_reason":"stop","index":0,"delta":{}}],"usage":{"completion_tokens":0,"prompt_tokens":0,"total_tokens":0}}
                     data: [DONE]
         '400':
           "$ref": "#/components/responses/ErrorResponse"
@@ -234,7 +229,7 @@ paths:
               default:
                 summary: 基础
                 value:
-                  model: kimi-k3
+                  model: moonshotai/kimi-k2.6
                   messages:
                   - role: user
                     content: Hello
@@ -253,7 +248,7 @@ paths:
                     id: msg_123
                     type: message
                     role: assistant
-                    model: kimi-k3
+                    model: moonshotai/kimi-k2.6
                     content:
                     - type: text
                       text: Hello! How can I help you today?
@@ -261,139 +256,6 @@ paths:
                     usage:
                       input_tokens: 12
                       output_tokens: 9
-        '400':
-          "$ref": "#/components/responses/ErrorResponse"
-        '401':
-          "$ref": "#/components/responses/ErrorResponse"
-        '429':
-          "$ref": "#/components/responses/ErrorResponse"
-  "/v1/responses":
-    post:
-      tags:
-      - responses_moonshotai
-      summary: 创建 Responses 响应
-      description: 提供与 OpenAI Responses 兼容的接口。具体支持的参数和行为因模型而异。
-      operationId: createResponse_moonshotai
-      security:
-      - APIKeyHeader: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              "$ref": "#/components/schemas/CreateResponseRequest"
-            examples:
-              default:
-                summary: 基础
-                description: 一个纯文本的基础 Responses 请求示例。
-                value:
-                  model: kimi-k3
-                  input: Hello
-                  stream: false
-              streaming:
-                summary: 流式
-                description: '通过设置 stream: true 启用语义化事件流返回。'
-                value:
-                  model: kimi-k3
-                  input:
-                  - role: user
-                    content:
-                    - type: input_text
-                      text: Write a short welcome message for a new user.
-                  stream: true
-              image_url_input:
-                summary: 图像输入（URL）
-                description: 使用公开图片 URL 按 Responses 多模态格式发起分析请求。
-                value:
-                  model: kimi-k3
-                  input:
-                  - role: user
-                    content:
-                    - type: input_text
-                      text: What is in this image?
-                    - type: input_image
-                      image_url: https://api.nga.gov/iiif/a2e6da57-3cd1-4235-b20e-95dcaefed6c8/full/!800,800/0/default.jpg
-                      detail: high
-                  stream: false
-              image_data_url_input:
-                summary: 图像输入（base64）
-                description: 使用 input_image 内容片段分析一个或多个内联图片 data URL。这里以 PNG 格式为例。
-                value:
-                  model: kimi-k3
-                  input:
-                  - role: user
-                    content:
-                    - type: input_text
-                      text: What's in this image?
-                    - type: input_image
-                      image_url: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=
-                  stream: false
-              file_url_input:
-                summary: 文件输入（URL）
-                description: 通过 input_file 引用外部 PDF 或文档 URL。
-                value:
-                  model: kimi-k3
-                  input:
-                  - role: user
-                    content:
-                    - type: input_text
-                      text: Analyze the document and summarize the key points.
-                    - type: input_file
-                      file_url: https://www.berkshirehathaway.com/letters/2024ltr.pdf
-                  stream: false
-              file_base64_input:
-                summary: 文件输入（Base64）
-                description: 通过 filename 加 base64 data URL 直接内联传递文件内容。
-                value:
-                  model: kimi-k3
-                  input:
-                  - role: user
-                    content:
-                    - type: input_file
-                      filename: report.pdf
-                      file_data: data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAyMDAgMjAwXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCA+PiA+PgplbmRvYmoKNCAwIG9iago8PCAvTGVuZ3RoIDQ0ID4+CnN0cmVhbQpCVAovRjEgMTIgVGYKNzIgNzIwIFRkCihIZWxsbyB3b3JsZCkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iagp0cmFpbGVyCjw8IC9TaXplIDUgL1Jvb3QgMSAwIFIgPj4KJSVFT0YK
-                    - type: input_text
-                      text: Extract the action items from this file.
-                  stream: false
-      responses:
-        '200':
-          description: 成功响应
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/ResponseObject"
-              examples:
-                default:
-                  summary: 基础响应
-                  value:
-                    id: resp_123
-                    object: response
-                    model: kimi-k3
-                    output:
-                    - id: msg_123
-                      type: message
-                      role: assistant
-                      status: completed
-                      content:
-                      - type: output_text
-                        text: Hello! How can I help you today?
-                    usage:
-                      input_tokens: 12
-                      output_tokens: 9
-                      total_tokens: 21
-            text/event-stream:
-              schema:
-                type: string
-                description: Responses 流式返回使用 Server-Sent Events，并携带带类型的语义化事件。
-              examples:
-                streaming-response:
-                  summary: 流式响应示例
-                  description: 展示 Responses 流式调用期间的最小事件序列。
-                  value: |
-                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"kimi-k3"}}
-                    data: {"type":"response.output_text.delta","sequence_number":1,"item_id":"msg_123","output_index":0,"content_index":0,"delta":"Hello"}
-                    data: {"type":"response.output_text.delta","sequence_number":2,"item_id":"msg_123","output_index":0,"content_index":0,"delta":" there!"}
-                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"kimi-k3","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
         '400':
           "$ref": "#/components/responses/ErrorResponse"
         '401':

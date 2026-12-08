@@ -37,11 +37,6 @@ tags:
     x-page-title: Anthropic
     x-page-icon: brain
     description: Anthropic 的 Messages 协议 API
-  - name: responses_anthropic
-    x-parent: chat_completions
-    x-page-title: Anthropic
-    x-page-icon: brain
-    description: Anthropic 的 Responses 协议 API
 paths:
   /v1/chat/completions:
     post:
@@ -63,7 +58,7 @@ paths:
                 summary: 基础
                 description: 一个简单的对话示例，包含系统提示和用户消息。
                 value:
-                  model: claude-fable-5
+                  model: claude-haiku-4-5-20251001
                   messages:
                     - role: system
                       content: You are a helpful assistant.
@@ -77,7 +72,7 @@ paths:
                 summary: 流式
                 description: '通过设置 stream: true 启用流式响应。'
                 value:
-                  model: claude-fable-5
+                  model: claude-haiku-4-5-20251001
                   messages:
                     - role: system
                       content: You are a helpful assistant.
@@ -90,7 +85,7 @@ paths:
                 summary: 图像输入（多模态）
                 description: 使用支持视觉的模型分析图像。
                 value:
-                  model: claude-fable-5
+                  model: claude-haiku-4-5-20251001
                   messages:
                     - role: user
                       content:
@@ -104,7 +99,7 @@ paths:
                 summary: 函数调用
                 description: 定义工具（函数）并让模型决定是否调用。
                 value:
-                  model: claude-fable-5
+                  model: claude-haiku-4-5-20251001
                   messages:
                     - role: user
                       content: What's the weather in Boston?
@@ -143,7 +138,7 @@ paths:
                     id: chatcmpl-02VKOdtBIb7RkHb97f0WePbsjjQkB
                     object: chat.completion
                     created: 1773222937
-                    model: claude-fable-5
+                    model: claude-haiku-4-5-20251001
                     choices:
                       - index: 0
                         message:
@@ -161,7 +156,7 @@ paths:
                     id: chatcmpl-789
                     object: chat.completion
                     created: 1677652300
-                    model: claude-fable-5
+                    model: claude-haiku-4-5-20251001
                     choices:
                       - index: 0
                         message:
@@ -179,7 +174,7 @@ paths:
                     id: chatcmpl-abc
                     object: chat.completion
                     created: 1677652310
-                    model: claude-fable-5
+                    model: claude-haiku-4-5-20251001
                     choices:
                       - index: 0
                         message:
@@ -204,7 +199,7 @@ paths:
                 streaming-response:
                   summary: 流式响应示例
                   description: 展示流式聊天过程中陆续发送的事件。
-                  value: "data: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hello! How are\",\"role\":\"assistant\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" you doing today? Is there anything I\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" can help you with?\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\U0001F60A\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-fable-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}]}\ndata: [DONE]\n"
+                  value: "data: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"Hello! How are\",\"role\":\"assistant\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" you doing today? Is there anything I\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" can help you with?\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\U0001F60A\"}}]}\ndata: {\"id\":\"chatcmpl-WWcxVVS3hexiKVbk3QCGSMV5wToGL\",\"created\":1773222960,\"model\":\"claude-haiku-4-5-20251001\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}]}\ndata: [DONE]\n"
         '400':
           $ref: '#/components/responses/ErrorResponse'
         '401':
@@ -230,7 +225,7 @@ paths:
               default:
                 summary: 基础
                 value:
-                  model: claude-fable-5
+                  model: claude-haiku-4-5-20251001
                   messages:
                     - role: user
                       content: Hello
@@ -249,7 +244,7 @@ paths:
                     id: msg_123
                     type: message
                     role: assistant
-                    model: claude-fable-5
+                    model: claude-haiku-4-5-20251001
                     content:
                       - type: text
                         text: Hello! How can I help you today?
@@ -257,139 +252,6 @@ paths:
                     usage:
                       input_tokens: 12
                       output_tokens: 9
-        '400':
-          $ref: '#/components/responses/ErrorResponse'
-        '401':
-          $ref: '#/components/responses/ErrorResponse'
-        '429':
-          $ref: '#/components/responses/ErrorResponse'
-  /v1/responses:
-    post:
-      tags:
-        - responses_anthropic
-      summary: 创建 Responses 响应
-      description: 提供与 OpenAI Responses 兼容的接口。具体支持的参数和行为因模型而异。
-      operationId: createResponse_anthropic
-      security:
-        - APIKeyHeader: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/CreateResponseRequest'
-            examples:
-              default:
-                summary: 基础
-                description: 一个纯文本的基础 Responses 请求示例。
-                value:
-                  model: claude-fable-5-large3
-                  input: Hello
-                  stream: false
-              streaming:
-                summary: 流式
-                description: '通过设置 stream: true 启用语义化事件流返回。'
-                value:
-                  model: claude-fable-5-large3
-                  input:
-                    - role: user
-                      content:
-                        - type: input_text
-                          text: Write a short welcome message for a new user.
-                  stream: true
-              image_url_input:
-                summary: 图像输入（URL）
-                description: 使用公开图片 URL 按 Responses 多模态格式发起分析请求。
-                value:
-                  model: claude-fable-5-large3
-                  input:
-                    - role: user
-                      content:
-                        - type: input_text
-                          text: What is in this image?
-                        - type: input_image
-                          image_url: 'https://api.nga.gov/iiif/a2e6da57-3cd1-4235-b20e-95dcaefed6c8/full/!800,800/0/default.jpg'
-                          detail: high
-                  stream: false
-              image_data_url_input:
-                summary: 图像输入（base64）
-                description: 使用 input_image 内容片段分析一个或多个内联图片 data URL。这里以 PNG 格式为例。
-                value:
-                  model: claude-fable-5-large3
-                  input:
-                    - role: user
-                      content:
-                        - type: input_text
-                          text: What's in this image?
-                        - type: input_image
-                          image_url: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII='
-                  stream: false
-              file_url_input:
-                summary: 文件输入（URL）
-                description: 通过 input_file 引用外部 PDF 或文档 URL。
-                value:
-                  model: claude-fable-5-large3
-                  input:
-                    - role: user
-                      content:
-                        - type: input_text
-                          text: Analyze the document and summarize the key points.
-                        - type: input_file
-                          file_url: 'https://www.berkshirehathaway.com/letters/2024ltr.pdf'
-                  stream: false
-              file_base64_input:
-                summary: 文件输入（Base64）
-                description: 通过 filename 加 base64 data URL 直接内联传递文件内容。
-                value:
-                  model: claude-fable-5-large3
-                  input:
-                    - role: user
-                      content:
-                        - type: input_file
-                          filename: report.pdf
-                          file_data: 'data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAyMDAgMjAwXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCA+PiA+PgplbmRvYmoKNCAwIG9iago8PCAvTGVuZ3RoIDQ0ID4+CnN0cmVhbQpCVAovRjEgMTIgVGYKNzIgNzIwIFRkCihIZWxsbyB3b3JsZCkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iagp0cmFpbGVyCjw8IC9TaXplIDUgL1Jvb3QgMSAwIFIgPj4KJSVFT0YK'
-                        - type: input_text
-                          text: Extract the action items from this file.
-                  stream: false
-      responses:
-        '200':
-          description: 成功响应
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ResponseObject'
-              examples:
-                default:
-                  summary: 基础响应
-                  value:
-                    id: resp_123
-                    object: response
-                    model: claude-fable-5-large3
-                    output:
-                      - id: msg_123
-                        type: message
-                        role: assistant
-                        status: completed
-                        content:
-                          - type: output_text
-                            text: Hello! How can I help you today?
-                    usage:
-                      input_tokens: 12
-                      output_tokens: 9
-                      total_tokens: 21
-            text/event-stream:
-              schema:
-                type: string
-                description: Responses 流式返回使用 Server-Sent Events，并携带带类型的语义化事件。
-              examples:
-                streaming-response:
-                  summary: 流式响应示例
-                  description: 展示 Responses 流式调用期间的最小事件序列。
-                  value: |
-                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"claude-fable-5-large3"}}
-                    data: {"type":"response.output_text.delta","sequence_number":1,"item_id":"msg_123","output_index":0,"content_index":0,"delta":"Hello"}
-                    data: {"type":"response.output_text.delta","sequence_number":2,"item_id":"msg_123","output_index":0,"content_index":0,"delta":" there!"}
-                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"claude-fable-5-large3","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
         '400':
           $ref: '#/components/responses/ErrorResponse'
         '401':
@@ -1202,45 +1064,6 @@ components:
         - role
         - content
       additionalProperties: true
-    MessageTool:
-      type: object
-      description: 提供给 Messages 兼容模型的工具定义。
-      properties:
-        name:
-          type: string
-          description: 工具名称。
-        description:
-          type: string
-          description: 工具用途说明。
-        input_schema:
-          type: object
-          description: 描述工具输入参数的 JSON Schema。
-          additionalProperties: true
-      required:
-        - name
-        - input_schema
-      additionalProperties: true
-    MessageToolChoice:
-      type: object
-      description: 控制模型是否以及如何调用工具。
-      properties:
-        type:
-          type: string
-          description: 工具选择模式。
-          enum:
-            - auto
-            - any
-            - tool
-            - none
-        name:
-          type: string
-          description: type 为 tool 时指定的工具名称。
-        disable_parallel_tool_use:
-          type: boolean
-          description: 支持时用于禁止并行工具调用。
-      required:
-        - type
-      additionalProperties: true
     CreateMessagesRequest:
       type: object
       description: Messages 协议请求体。
@@ -1253,47 +1076,9 @@ components:
           description: 输入消息列表。这里对内容片段保持宽松，以兼容不同厂商的协议扩展。
           items:
             $ref: '#/components/schemas/MessagesRequestMessage'
-        system:
-          description: 系统指令，可以是纯文本或结构化内容片段数组。
-          oneOf:
-            - type: string
-            - type: array
-              items:
-                $ref: '#/components/schemas/MessageContentPart'
         max_tokens:
           type: integer
           description: 最大输出 token 数。
-        temperature:
-          type: number
-          description: 支持时使用的采样温度。
-        top_p:
-          type: number
-          description: 支持时使用的 nucleus sampling 概率。
-        top_k:
-          type: integer
-          description: 支持时将采样范围限制在概率最高的 K 个 token。
-        stop_sequences:
-          type: array
-          description: 自定义停止序列。
-          items:
-            type: string
-        tools:
-          type: array
-          description: 模型可调用的工具。
-          items:
-            $ref: '#/components/schemas/MessageTool'
-        tool_choice:
-          oneOf:
-            - type: string
-              enum:
-                - auto
-                - any
-                - none
-            - $ref: '#/components/schemas/MessageToolChoice'
-        metadata:
-          type: object
-          description: 可选的请求元数据。
-          additionalProperties: true
         stream:
           type: boolean
           description: 是否以流式方式返回响应。
@@ -1326,176 +1111,8 @@ components:
         stop_reason:
           type: string
           description: 生成停止原因。
-        stop_sequence:
-          type:
-            - string
-            - 'null'
-          description: 触发停止的自定义序列。
         usage:
           $ref: '#/components/schemas/Usage'
-      additionalProperties: true
-    GeminiPart:
-      type: object
-      description: Gemini 原生协议的单个内容片段，可包含文本、媒体或函数数据。
-      properties:
-        text:
-          type: string
-          description: 文本内容。
-        inlineData:
-          type: object
-          description: 内联的 base64 编码媒体。
-          properties:
-            mimeType:
-              type: string
-            data:
-              type: string
-          required:
-            - mimeType
-            - data
-          additionalProperties: true
-        fileData:
-          type: object
-          description: 通过 URI 引用的媒体。
-          properties:
-            mimeType:
-              type: string
-            fileUri:
-              type: string
-          required:
-            - fileUri
-          additionalProperties: true
-        functionCall:
-          type: object
-          description: 模型提出的函数调用。
-          additionalProperties: true
-        functionResponse:
-          type: object
-          description: 返回给模型的函数调用结果。
-          additionalProperties: true
-      additionalProperties: true
-    GeminiContent:
-      type: object
-      description: Gemini 原生协议中的一轮对话内容。
-      properties:
-        role:
-          type: string
-          description: 内容作者，通常为 user 或 model。
-          enum:
-            - user
-            - model
-        parts:
-          type: array
-          minItems: 1
-          items:
-            $ref: '#/components/schemas/GeminiPart'
-      required:
-        - parts
-      additionalProperties: true
-    GeminiGenerationConfig:
-      type: object
-      description: 可选的 Gemini 生成参数。
-      properties:
-        temperature:
-          type: number
-        topP:
-          type: number
-        topK:
-          type: integer
-        candidateCount:
-          type: integer
-        maxOutputTokens:
-          type: integer
-        stopSequences:
-          type: array
-          items:
-            type: string
-        responseMimeType:
-          type: string
-        responseSchema:
-          type: object
-          description: 支持时用于结构化输出的 JSON Schema。
-          additionalProperties: true
-      additionalProperties: true
-    GeminiGenerateContentRequest:
-      type: object
-      description: Gemini 原生 generateContent 请求体。
-      properties:
-        contents:
-          type: array
-          minItems: 1
-          items:
-            $ref: '#/components/schemas/GeminiContent'
-        systemInstruction:
-          $ref: '#/components/schemas/GeminiContent'
-        tools:
-          type: array
-          description: 函数声明或其他 Gemini 工具。
-          items:
-            type: object
-            additionalProperties: true
-        toolConfig:
-          type: object
-          additionalProperties: true
-        safetySettings:
-          type: array
-          items:
-            type: object
-            additionalProperties: true
-        generationConfig:
-          $ref: '#/components/schemas/GeminiGenerationConfig'
-        cachedContent:
-          type: string
-          description: 可选的缓存内容资源名称。
-      required:
-        - contents
-      additionalProperties: true
-    GeminiCandidate:
-      type: object
-      description: Gemini 返回的单个候选结果。
-      properties:
-        content:
-          $ref: '#/components/schemas/GeminiContent'
-        finishReason:
-          type: string
-        index:
-          type: integer
-        safetyRatings:
-          type: array
-          items:
-            type: object
-            additionalProperties: true
-        citationMetadata:
-          type: object
-          additionalProperties: true
-        groundingMetadata:
-          type: object
-          additionalProperties: true
-      additionalProperties: true
-    GeminiGenerateContentResponse:
-      type: object
-      description: Gemini 原生 generateContent 响应。
-      properties:
-        candidates:
-          type: array
-          items:
-            $ref: '#/components/schemas/GeminiCandidate'
-        promptFeedback:
-          type: object
-          additionalProperties: true
-        usageMetadata:
-          type: object
-          properties:
-            promptTokenCount:
-              type: integer
-            candidatesTokenCount:
-              type: integer
-            totalTokenCount:
-              type: integer
-          additionalProperties: true
-        modelVersion:
-          type: string
-        responseId:
-          type: string
       additionalProperties: true
     ResponseInputTextPart:
       type: object
