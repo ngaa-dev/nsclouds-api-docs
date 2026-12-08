@@ -13,3 +13,9 @@ All APIs are designed with standardized interfaces, allowing flexible adaptation
 For more product information and solution details, learn more on the [official website](https://www.ngaa.com.cn/product/aigateway.html).
 
 For access authorization or technical support, please contact the NewStream customer support team: [dev@ngaa.com.cn](mailto:dev@ngaa.com.cn).
+
+It also provides built-in traffic governance, model routing, token consumption statistics and fault retry mechanisms to guarantee stable service operation under high-concurrency requests.
+
+You can dynamically switch model vendors and adjust service policies without modifying your core business code, lowering the cost of AI model iteration and migration.
+
+Comprehensive logging and monitoring are offered to help engineers quickly locate call exceptions, audit model usage and optimize inference performance.
