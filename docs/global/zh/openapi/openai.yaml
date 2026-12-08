@@ -56,7 +56,7 @@ paths:
                 summary: 基础
                 description: 一个使用 developer 角色和用户消息的基础对话示例。
                 value:
-                  model: gpt-5
+                  model: gpt-5.5
                   messages:
                   - role: developer
                     content: You are a helpful assistant.
@@ -70,7 +70,7 @@ paths:
                 summary: 流式
                 description: '通过设置 stream: true 启用流式响应，并在末尾附带 usage。'
                 value:
-                  model: gpt-5.2
+                  model: gpt-5.5
                   messages:
                   - role: developer
                     content: You are a helpful assistant.
@@ -85,7 +85,7 @@ paths:
                 summary: 图像输入（URL）
                 description: 使用 image_url 内容片段分析一个或多个图片 URL。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   messages:
                   - role: user
                     content:
@@ -100,7 +100,7 @@ paths:
                 summary: 图像输入（base64）
                 description: 使用 image_url 内容片段分析一个或多个内联图片 data URL。这里以 PNG 格式为例。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   messages:
                   - role: user
                     content:
@@ -115,7 +115,7 @@ paths:
                 description: 在 Chat Completions 中以内联 base64 传入文件内容，当前推荐优先使用 file_data。此端点不接受
                   file_url；外部文件 URL 请使用 Responses 的 input_file.file_url。
                 value:
-                  model: gpt-5
+                  model: gpt-5.5
                   messages:
                   - role: user
                     content:
@@ -130,7 +130,7 @@ paths:
                 summary: 音频输入
                 description: 在单次 chat 请求中同时发送音频和文本指令。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   messages:
                   - role: user
                     content:
@@ -145,7 +145,7 @@ paths:
                 summary: 工具调用
                 description: 定义工具并让模型决定是否调用。
                 value:
-                  model: gpt-5.2
+                  model: gpt-5.5
                   messages:
                   - role: user
                     content: Read the content of the file report.txt
@@ -169,7 +169,7 @@ paths:
                 summary: 结构化输出
                 description: 使用 response_format 请求符合 JSON Schema 的结构化结果。
                 value:
-                  model: gpt-5
+                  model: gpt-5.5
                   messages:
                   - role: user
                     content: Extract the event name and date from "OpenAI Dev Day
@@ -205,7 +205,7 @@ paths:
                   value:
                     id: chatcmpl-BPzJw3iWI2jtsjCnR0rRCBvLCETq7
                     created: 1773197421
-                    model: gpt-5
+                    model: gpt-5.5
                     object: chat.completion
                     choices:
                     - index: 0
@@ -227,7 +227,7 @@ paths:
                   value:
                     id: chatcmpl-s71Ce6GRN8PzAOB0PbVmNFGdSlGjS
                     created: 1773197559
-                    model: gpt-5.2
+                    model: gpt-5.5
                     object: chat.completion
                     choices:
                     - index: 0
@@ -248,7 +248,7 @@ paths:
                   value:
                     id: chatcmpl-ZjQIwmTgiAmyXrAeTCcoNXvvqiprq
                     created: 1773197541
-                    model: gpt-5.2
+                    model: gpt-5.5
                     object: chat.completion
                     service_tier: default
                     choices:
@@ -276,10 +276,10 @@ paths:
                   summary: 流式响应示例
                   description: 展示流式聊天过程中陆续发送的事件。
                   value: |
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.2","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.2","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.2","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.2","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.5","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.5","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.5","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.5","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
                     data: [DONE]
         '400':
           "$ref": "#/components/responses/ErrorResponse"
@@ -306,7 +306,7 @@ paths:
               default:
                 summary: 基础
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   messages:
                   - role: user
                     content: Hello
@@ -325,7 +325,7 @@ paths:
                     id: msg_123
                     type: message
                     role: assistant
-                    model: gpt-5.4
+                    model: gpt-5.5
                     content:
                     - type: text
                       text: Hello! How can I help you today?
@@ -359,14 +359,14 @@ paths:
                 summary: 基础
                 description: 一个纯文本的基础 Responses 请求示例。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   input: Hello
                   stream: false
               streaming:
                 summary: 流式
                 description: '通过设置 stream: true 启用语义化事件流返回。'
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   input:
                   - role: user
                     content:
@@ -377,7 +377,7 @@ paths:
                 summary: 图像输入（URL）
                 description: 使用公开图片 URL 按 Responses 多模态格式发起分析请求。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   input:
                   - role: user
                     content:
@@ -391,7 +391,7 @@ paths:
                 summary: 图像输入（base64）
                 description: 使用 input_image 内容片段分析一个或多个内联图片 data URL。这里以 PNG 格式为例。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   input:
                   - role: user
                     content:
@@ -404,7 +404,7 @@ paths:
                 summary: 文件输入（URL）
                 description: 通过 input_file 引用外部 PDF 或文档 URL。
                 value:
-                  model: gpt-5
+                  model: gpt-5.5
                   input:
                   - role: user
                     content:
@@ -417,7 +417,7 @@ paths:
                 summary: 文件输入（Base64）
                 description: 通过 filename 加 base64 data URL 直接内联传递文件内容。
                 value:
-                  model: gpt-5
+                  model: gpt-5.5
                   input:
                   - role: user
                     content:
@@ -440,7 +440,7 @@ paths:
                   value:
                     id: resp_123
                     object: response
-                    model: gpt-5.4
+                    model: gpt-5.5
                     output:
                     - id: msg_123
                       type: message
@@ -462,10 +462,10 @@ paths:
                   summary: 流式响应示例
                   description: 展示 Responses 流式调用期间的最小事件序列。
                   value: |
-                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"gpt-5.4"}}
+                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"gpt-5.5"}}
                     data: {"type":"response.output_text.delta","sequence_number":1,"item_id":"msg_123","output_index":0,"content_index":0,"delta":"Hello"}
                     data: {"type":"response.output_text.delta","sequence_number":2,"item_id":"msg_123","output_index":0,"content_index":0,"delta":" there!"}
-                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"gpt-5.4","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
+                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"gpt-5.5","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
         '400':
           "$ref": "#/components/responses/ErrorResponse"
         '401':

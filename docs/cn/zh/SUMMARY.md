@@ -22,12 +22,12 @@
   * [Responses](conversation/volcengine/responses.md)
 * [Z.AI](conversation/zai/README.md)
   * [Chat Completions](conversation/zai/chat.md)
+  * [Messages](conversation/zai/messages.md)
   * [Responses](conversation/zai/responses.md)
-* [Xiaomi](conversation/xiaomi/README.md)
-  * [Chat Completions](conversation/xiaomi/chat.md)
 * [Moonshot AI](conversation/moonshotai/README.md)
   * [Chat Completions](conversation/moonshotai/chat.md)
   * [Messages](conversation/moonshotai/messages.md)
+  * [Responses](conversation/moonshotai/responses.md)
 
 ## 图像生成
 
@@ -44,3 +44,8 @@
 
 * [DashScope](audio-transcriptions/dashscope.md)
 * [Z.AI](audio-transcriptions/zai.md)
+
+## 向量嵌入
+
+* [DashScope](embeddings/dashscope.md)
+* [OpenAI](embeddings/openai.md)

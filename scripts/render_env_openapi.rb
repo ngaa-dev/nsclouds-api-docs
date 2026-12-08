@@ -76,11 +76,18 @@ CAPABILITY_CONFIG = {
     x_parent: "audio_transcriptions",
     icon: "mic",
   },
+  "embeddings" => {
+    default_source: "openai",
+    path: "/v1/embeddings",
+    tag_name: "embeddings",
+    x_parent: "embeddings",
+    icon: "database",
+  },
   "gemini" => {
     default_source: "google",
     paths: [
-      "/v1beta/models/{model}:generateContent",
-      "/v1beta/models/{model}:streamGenerateContent",
+      "/v1/models/{model}:generateContent",
+      "/v1/models/{model}:streamGenerateContent",
     ],
     tag_name: "gemini_native",
     x_parent: "chat_completions",
@@ -91,6 +98,17 @@ CAPABILITY_CONFIG = {
 GEMINI_NATIVE_ENDPOINTS = CAPABILITY_CONFIG.fetch("gemini").fetch(:paths).freeze
 SHOW_TEXT_COMPLETIONS = false
 GEMINI_NATIVE_DETECTION_ENDPOINTS = GEMINI_NATIVE_ENDPOINTS.freeze
+FULL_RESPONSE_DETAILS = {
+  # Keep both languages aligned. DeepSeek image/file examples remain unpublished
+  # until gateway support is verified; a shared protocol template is not evidence.
+  "global" => %w[anthropic google minimax moonshotai],
+}.freeze
+FULL_MESSAGE_DETAILS = {
+  "global" => {
+    "en" => %w[google dashscope minimax zai],
+    "zh" => %w[google dashscope minimax zai],
+  },
+}.freeze
 
 
 def deep_copy(value)
@@ -155,6 +173,7 @@ def capability_title(capability, lang)
       "image_generations" => "Image Generations",
       "image_edits" => "Image Edits",
       "audio_transcriptions" => "Audio Transcriptions",
+      "embeddings" => "Embeddings",
     },
     "en" => {
       "chat" => "Chat Completions",
@@ -164,6 +183,7 @@ def capability_title(capability, lang)
       "image_generations" => "Image Generations",
       "image_edits" => "Image Edits",
       "audio_transcriptions" => "Audio Transcriptions",
+      "embeddings" => "Embeddings",
     },
   }
   titles.fetch(lang).fetch(capability)
@@ -181,6 +201,7 @@ def capability_description(capability, vendor, lang)
       "image_generations" => "#{brand} 的图像生成 API",
       "image_edits" => "#{brand} 的图像编辑 API",
       "audio_transcriptions" => "#{brand} 的音频转录 API",
+      "embeddings" => "#{brand} 的向量嵌入 API",
       "gemini" => "#{brand} 的 Gemini 原生协议 API",
     }.fetch(capability)
   else
@@ -192,6 +213,7 @@ def capability_description(capability, vendor, lang)
       "image_generations" => "#{brand}'s image generations API",
       "image_edits" => "#{brand}'s image edits API",
       "audio_transcriptions" => "#{brand}'s audio transcriptions API",
+      "embeddings" => "#{brand}'s embeddings API",
       "gemini" => "#{brand}'s Gemini native API",
     }.fetch(capability)
   end
@@ -244,16 +266,22 @@ def canonical_example_model(entries)
 end
 
 
+def public_model_name?(model_name)
+  !model_name.to_s.strip.empty? && !model_name.include?("/")
+end
+
+
 def example_models_for_env(env)
   payload = load_json(ENV_MODEL_FILES.fetch(env))
   by_vendor = Hash.new { |hash, key| hash[key] = [] }
   payload.fetch("data", []).each do |item|
     info = item.fetch("model_info", {})
     vendor = info["original_provider"].to_s.strip.downcase
-    next if vendor.empty?
+    model_name = item["model_name"].to_s.strip
+    next if vendor.empty? || !public_model_name?(model_name)
 
     by_vendor[vendor] << {
-      "model_name" => item["model_name"],
+      "model_name" => model_name,
       "mode" => info["mode"],
       "endpoints" => info["supported_endpoints"] || [],
     }
@@ -268,6 +296,7 @@ def example_models_for_env(env)
       "image_generations" => canonical_example_model(entries.select { |entry| entry["endpoints"].include?("/v1/images/generations") }),
       "image_edits" => canonical_example_model(entries.select { |entry| entry["endpoints"].include?("/v1/images/edits") }),
       "audio_transcriptions" => canonical_example_model(entries.select { |entry| entry["endpoints"].include?("/v1/audio/transcriptions") }),
+      "embeddings" => canonical_example_model(entries.select { |entry| entry["endpoints"].include?("/v1/embeddings") }),
       "gemini" => canonical_example_model(entries.select { |entry| (entry["endpoints"] & GEMINI_NATIVE_DETECTION_ENDPOINTS).any? }),
     }
   end
@@ -333,6 +362,17 @@ def trim_generic_response_examples!(operation)
 end
 
 
+def trim_generic_message_examples!(operation)
+  request_examples = operation.dig("requestBody", "content", "application/json", "examples")
+  request_examples.select! { |name, _| name == "default" } if request_examples.is_a?(Hash)
+
+  response_content = operation.dig("responses", "200", "content")
+  json_examples = response_content&.dig("application/json", "examples")
+  json_examples.select! { |name, _| name == "default" } if json_examples.is_a?(Hash)
+  response_content&.delete("text/event-stream")
+end
+
+
 def operation_description(capability, vendor, lang)
   return nil if vendor == "openai"
 
@@ -345,6 +385,7 @@ def operation_description(capability, vendor, lang)
       "image_generations" => "提供与 OpenAI Images 兼容的图像生成接口。具体支持的能力因模型而异。",
       "image_edits" => "提供与 OpenAI Images 兼容的图像编辑接口。具体支持的能力因模型而异。",
       "audio_transcriptions" => "提供与 OpenAI Audio Transcriptions 兼容的音频转写接口。具体支持的能力因模型而异。",
+      "embeddings" => "提供与 OpenAI Embeddings 兼容的向量嵌入接口。具体支持的参数因模型而异。",
       "gemini" => "提供与 Google Gemini 原生协议兼容的接口。",
     },
     "en" => {
@@ -355,6 +396,7 @@ def operation_description(capability, vendor, lang)
       "image_generations" => "Provides an OpenAI-compatible Images generation endpoint. Supported capabilities may vary by model.",
       "image_edits" => "Provides an OpenAI-compatible Images editing endpoint. Supported capabilities may vary by model.",
       "audio_transcriptions" => "Provides an OpenAI-compatible Audio Transcriptions endpoint. Supported capabilities may vary by model.",
+      "embeddings" => "Provides an OpenAI-compatible Embeddings endpoint. Supported parameters may vary by model.",
       "gemini" => "Provides a Google Gemini native-compatible endpoint.",
     },
   }
@@ -362,7 +404,17 @@ def operation_description(capability, vendor, lang)
 end
 
 
-def rewrite_operation(operation, capability, vendor, example_model, source_vendor, lang)
+def full_response_details?(env, vendor)
+  FULL_RESPONSE_DETAILS[env]&.include?(vendor)
+end
+
+
+def full_message_details?(env, lang, vendor)
+  FULL_MESSAGE_DETAILS.dig(env, lang)&.include?(vendor)
+end
+
+
+def rewrite_operation(operation, capability, vendor, example_model, source_vendor, lang, env)
   new_operation = deep_copy(operation)
   new_operation["tags"] = ["#{CAPABILITY_CONFIG.fetch(capability).fetch(:tag_name)}_#{vendor}"]
   if new_operation["operationId"]
@@ -370,9 +422,19 @@ def rewrite_operation(operation, capability, vendor, example_model, source_vendo
   end
   description = operation_description(capability, vendor, lang)
   new_operation["description"] = description if description
-  apply_example_model!(new_operation, example_model) unless vendor == "openai"
+  openai_image_capability = vendor == "openai" && %w[image_generations image_edits].include?(capability)
+  apply_example_model!(new_operation, example_model) unless openai_image_capability
+  # BGE-M3's recorded 1024-dimensional output does not establish support for
+  # requesting a different size through the gateway.
+  if capability == "embeddings" && example_model == "bge-m3"
+    examples = new_operation.dig("requestBody", "content", "application/json", "examples")
+    examples&.reject! { |_, example| example.dig("value", "dimensions") }
+  end
   trim_generic_chat_examples!(new_operation) if capability == "chat" && source_vendor == "example"
-  trim_generic_response_examples!(new_operation) if capability == "responses" && vendor != "openai"
+  trim_generic_message_examples!(new_operation) if capability == "messages" && !full_message_details?(env, lang, vendor)
+  if capability == "responses" && vendor != "openai" && !full_response_details?(env, vendor)
+    trim_generic_response_examples!(new_operation)
+  end
   if %w[image_generations image_edits].include?(capability) && source_vendor == "example"
     # A shared template's streaming example does not establish provider support.
     new_operation.dig("responses", "200", "content")&.delete("text/event-stream")
@@ -381,11 +443,11 @@ def rewrite_operation(operation, capability, vendor, example_model, source_vendo
 end
 
 
-def extract_path_object(lang, source_vendor, path, capability, vendor, example_model)
+def extract_path_object(lang, source_vendor, path, capability, vendor, example_model, env)
   source_path = source_specs(lang).fetch(source_vendor).fetch("paths").fetch(path)
   rewritten = {}
   source_path.each do |method, operation|
-    rewritten[method] = rewrite_operation(operation, capability, vendor, example_model, source_vendor, lang)
+    rewritten[method] = rewrite_operation(operation, capability, vendor, example_model, source_vendor, lang, env)
   end
   rewritten
 end
@@ -397,10 +459,11 @@ def capabilities_for_env(env)
   payload.fetch("data", []).each do |item|
     info = item.fetch("model_info", {})
     vendor = info["original_provider"].to_s.strip.downcase
-    next if vendor.empty?
+    model_name = item["model_name"].to_s.strip
+    next if vendor.empty? || !public_model_name?(model_name)
 
     by_vendor[vendor] << {
-      "model_name" => item["model_name"],
+      "model_name" => model_name,
       "mode" => info["mode"],
       "endpoints" => info["supported_endpoints"] || [],
     }
@@ -417,6 +480,7 @@ def capabilities_for_env(env)
     caps << "image_generations" if entries.any? { |entry| entry["endpoints"].include?("/v1/images/generations") }
     caps << "image_edits" if entries.any? { |entry| entry["endpoints"].include?("/v1/images/edits") }
     caps << "audio_transcriptions" if entries.any? { |entry| entry["endpoints"].include?("/v1/audio/transcriptions") }
+    caps << "embeddings" if entries.any? { |entry| entry["endpoints"].include?("/v1/embeddings") }
     caps << "gemini" if entries.any? { |entry| (entry["endpoints"] & GEMINI_NATIVE_DETECTION_ENDPOINTS).any? }
     public_caps[vendor] = caps.uniq if caps.any?
   end
@@ -424,7 +488,7 @@ def capabilities_for_env(env)
 end
 
 
-def build_vendor_spec(lang, vendor, capabilities, example_models)
+def build_vendor_spec(lang, vendor, capabilities, example_models, env)
   base_spec = deep_copy(source_specs(lang).fetch("openai"))
   spec = {
     "openapi" => base_spec.fetch("openapi"),
@@ -442,7 +506,7 @@ def build_vendor_spec(lang, vendor, capabilities, example_models)
     spec["tags"] << vendor_tag(capability, vendor, lang)
     example_model = example_models.dig(vendor, capability)
     capability_paths(capability).each do |path|
-      spec["paths"][path] = extract_path_object(lang, source_vendor, path, capability, vendor, example_model)
+      spec["paths"][path] = extract_path_object(lang, source_vendor, path, capability, vendor, example_model, env)
     end
   end
 
@@ -480,7 +544,7 @@ def render_openapi(env, output_root)
     public_caps.each do |vendor, capabilities|
       next if capabilities.empty?
 
-      spec = build_vendor_spec(lang, vendor, capabilities, example_models)
+      spec = build_vendor_spec(lang, vendor, capabilities, example_models, env)
       File.write(File.join(lang_root, "#{vendor}.yaml"), YAML.dump(spec))
     end
   end

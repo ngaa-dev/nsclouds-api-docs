@@ -10,11 +10,19 @@ Volcengine 在当前环境中提供的 Responses 协议能力。
 
 **模型列表：**
 
-* `doubao-seed-2-0-lite-260215`
 * `doubao-seed-2-0-pro-260215`
+* `doubao-seed-2.1-pro`
+* `doubao-seed-2.1-turbo`
 
 
-### 2. 接口详情
+### 2. 会话粘性说明
+
+{% hint style="info" %}
+平台为保障并发资源量，后端为多账号负载。如需提高缓存命中率，多轮对话模式可携带 HTTP 请求头 X-Session-Id，值为随机字符串，同一会话保持不变；平台会优先将请求路由到后端同一账号上。
+{% endhint %}
+
+
+### 3. 接口详情
 
 {% openapi-operation spec="volcengine-zh-cn" path="/v1/responses" method="post" %}
 [OpenAPI Volcengine](https://raw.githubusercontent.com/ngaa-dev/nsclouds-api-docs/main/docs/bundled/cn/zh/volcengine.bundled.yaml)
