@@ -16,6 +16,4 @@ For access authorization or technical support, please contact the NewStream cust
 
 It also provides built-in traffic governance, model routing, token consumption statistics and fault retry mechanisms to guarantee stable service operation under high-concurrency requests.
 
-You can dynamically switch model vendors and adjust service policies without modifying your core business code, lowering the cost of AI model iteration and migration.
-
 Comprehensive logging and monitoring are offered to help engineers quickly locate call exceptions, audit model usage and optimize inference performance.
