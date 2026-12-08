@@ -73,7 +73,7 @@ paths:
                 summary: 基础
                 description: 一个使用 developer 角色和用户消息的基础对话示例。
                 value:
-                  model: gpt-5
+                  model: gpt-5.5
                   messages:
                     - role: developer
                       content: You are a helpful assistant.
@@ -87,7 +87,7 @@ paths:
                 summary: 流式
                 description: '通过设置 stream: true 启用流式响应，并在末尾附带 usage。'
                 value:
-                  model: gpt-5.2
+                  model: gpt-5.5
                   messages:
                     - role: developer
                       content: You are a helpful assistant.
@@ -102,7 +102,7 @@ paths:
                 summary: 图像输入（URL）
                 description: 使用 image_url 内容片段分析一个或多个图片 URL。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   messages:
                     - role: user
                       content:
@@ -117,7 +117,7 @@ paths:
                 summary: 图像输入（base64）
                 description: 使用 image_url 内容片段分析一个或多个内联图片 data URL。这里以 PNG 格式为例。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   messages:
                     - role: user
                       content:
@@ -131,7 +131,7 @@ paths:
                 summary: 文件输入（Base64）
                 description: 在 Chat Completions 中以内联 base64 传入文件内容，当前推荐优先使用 file_data。此端点不接受 file_url；外部文件 URL 请使用 Responses 的 input_file.file_url。
                 value:
-                  model: gpt-5
+                  model: gpt-5.5
                   messages:
                     - role: user
                       content:
@@ -146,7 +146,7 @@ paths:
                 summary: 音频输入
                 description: 在单次 chat 请求中同时发送音频和文本指令。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   messages:
                     - role: user
                       content:
@@ -161,7 +161,7 @@ paths:
                 summary: 工具调用
                 description: 定义工具并让模型决定是否调用。
                 value:
-                  model: gpt-5.2
+                  model: gpt-5.5
                   messages:
                     - role: user
                       content: Read the content of the file report.txt
@@ -185,7 +185,7 @@ paths:
                 summary: 结构化输出
                 description: 使用 response_format 请求符合 JSON Schema 的结构化结果。
                 value:
-                  model: gpt-5
+                  model: gpt-5.5
                   messages:
                     - role: user
                       content: 'Extract the event name and date from "OpenAI Dev Day is on October 1, 2026."'
@@ -220,7 +220,7 @@ paths:
                   value:
                     id: chatcmpl-BPzJw3iWI2jtsjCnR0rRCBvLCETq7
                     created: 1773197421
-                    model: gpt-5
+                    model: gpt-5.5
                     object: chat.completion
                     choices:
                       - index: 0
@@ -240,7 +240,7 @@ paths:
                   value:
                     id: chatcmpl-s71Ce6GRN8PzAOB0PbVmNFGdSlGjS
                     created: 1773197559
-                    model: gpt-5.2
+                    model: gpt-5.5
                     object: chat.completion
                     choices:
                       - index: 0
@@ -258,7 +258,7 @@ paths:
                   value:
                     id: chatcmpl-ZjQIwmTgiAmyXrAeTCcoNXvvqiprq
                     created: 1773197541
-                    model: gpt-5.2
+                    model: gpt-5.5
                     object: chat.completion
                     service_tier: default
                     choices:
@@ -285,10 +285,10 @@ paths:
                   summary: 流式响应示例
                   description: 展示流式聊天过程中陆续发送的事件。
                   value: |
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.2","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.2","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.2","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
-                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.2","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.5","choices":[{"index":0,"delta":{"role":"assistant"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.5","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.5","choices":[{"index":0,"delta":{"content":" there!"},"finish_reason":null}]}
+                    data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-5.5","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
                     data: [DONE]
         '400':
           $ref: '#/components/responses/ErrorResponse'
@@ -315,7 +315,7 @@ paths:
               default:
                 summary: 基础
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   messages:
                     - role: user
                       content: Hello
@@ -334,7 +334,7 @@ paths:
                     id: msg_123
                     type: message
                     role: assistant
-                    model: gpt-5.4
+                    model: gpt-5.5
                     content:
                       - type: text
                         text: Hello! How can I help you today?
@@ -368,14 +368,14 @@ paths:
                 summary: 基础
                 description: 一个纯文本的基础 Responses 请求示例。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   input: Hello
                   stream: false
               streaming:
                 summary: 流式
                 description: '通过设置 stream: true 启用语义化事件流返回。'
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   input:
                     - role: user
                       content:
@@ -386,7 +386,7 @@ paths:
                 summary: 图像输入（URL）
                 description: 使用公开图片 URL 按 Responses 多模态格式发起分析请求。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   input:
                     - role: user
                       content:
@@ -400,7 +400,7 @@ paths:
                 summary: 图像输入（base64）
                 description: 使用 input_image 内容片段分析一个或多个内联图片 data URL。这里以 PNG 格式为例。
                 value:
-                  model: gpt-5.4
+                  model: gpt-5.5
                   input:
                     - role: user
                       content:
@@ -413,7 +413,7 @@ paths:
                 summary: 文件输入（URL）
                 description: 通过 input_file 引用外部 PDF 或文档 URL。
                 value:
-                  model: gpt-5
+                  model: gpt-5.5
                   input:
                     - role: user
                       content:
@@ -426,7 +426,7 @@ paths:
                 summary: 文件输入（Base64）
                 description: 通过 filename 加 base64 data URL 直接内联传递文件内容。
                 value:
-                  model: gpt-5
+                  model: gpt-5.5
                   input:
                     - role: user
                       content:
@@ -449,7 +449,7 @@ paths:
                   value:
                     id: resp_123
                     object: response
-                    model: gpt-5.4
+                    model: gpt-5.5
                     output:
                       - id: msg_123
                         type: message
@@ -471,10 +471,10 @@ paths:
                   summary: 流式响应示例
                   description: 展示 Responses 流式调用期间的最小事件序列。
                   value: |
-                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"gpt-5.4"}}
+                    data: {"type":"response.created","sequence_number":0,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"in_progress","model":"gpt-5.5"}}
                     data: {"type":"response.output_text.delta","sequence_number":1,"item_id":"msg_123","output_index":0,"content_index":0,"delta":"Hello"}
                     data: {"type":"response.output_text.delta","sequence_number":2,"item_id":"msg_123","output_index":0,"content_index":0,"delta":" there!"}
-                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"gpt-5.4","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
+                    data: {"type":"response.completed","sequence_number":3,"response":{"id":"resp_123","object":"response","created_at":1741487325,"status":"completed","model":"gpt-5.5","output":[{"id":"msg_123","type":"message","role":"assistant","status":"completed","content":[{"type":"output_text","text":"Hello there!"}]}]}}
         '400':
           $ref: '#/components/responses/ErrorResponse'
         '401':
@@ -1690,6 +1690,45 @@ components:
         - role
         - content
       additionalProperties: true
+    MessageTool:
+      type: object
+      description: 提供给 Messages 兼容模型的工具定义。
+      properties:
+        name:
+          type: string
+          description: 工具名称。
+        description:
+          type: string
+          description: 工具用途说明。
+        input_schema:
+          type: object
+          description: 描述工具输入参数的 JSON Schema。
+          additionalProperties: true
+      required:
+        - name
+        - input_schema
+      additionalProperties: true
+    MessageToolChoice:
+      type: object
+      description: 控制模型是否以及如何调用工具。
+      properties:
+        type:
+          type: string
+          description: 工具选择模式。
+          enum:
+            - auto
+            - any
+            - tool
+            - none
+        name:
+          type: string
+          description: type 为 tool 时指定的工具名称。
+        disable_parallel_tool_use:
+          type: boolean
+          description: 支持时用于禁止并行工具调用。
+      required:
+        - type
+      additionalProperties: true
     CreateMessagesRequest:
       type: object
       description: Messages 协议请求体。
@@ -1702,9 +1741,47 @@ components:
           description: 输入消息列表。这里对内容片段保持宽松，以兼容不同厂商的协议扩展。
           items:
             $ref: '#/components/schemas/MessagesRequestMessage'
+        system:
+          description: 系统指令，可以是纯文本或结构化内容片段数组。
+          oneOf:
+            - type: string
+            - type: array
+              items:
+                $ref: '#/components/schemas/MessageContentPart'
         max_tokens:
           type: integer
           description: 最大输出 token 数。
+        temperature:
+          type: number
+          description: 支持时使用的采样温度。
+        top_p:
+          type: number
+          description: 支持时使用的 nucleus sampling 概率。
+        top_k:
+          type: integer
+          description: 支持时将采样范围限制在概率最高的 K 个 token。
+        stop_sequences:
+          type: array
+          description: 自定义停止序列。
+          items:
+            type: string
+        tools:
+          type: array
+          description: 模型可调用的工具。
+          items:
+            $ref: '#/components/schemas/MessageTool'
+        tool_choice:
+          oneOf:
+            - type: string
+              enum:
+                - auto
+                - any
+                - none
+            - $ref: '#/components/schemas/MessageToolChoice'
+        metadata:
+          type: object
+          description: 可选的请求元数据。
+          additionalProperties: true
         stream:
           type: boolean
           description: 是否以流式方式返回响应。
@@ -1737,8 +1814,176 @@ components:
         stop_reason:
           type: string
           description: 生成停止原因。
+        stop_sequence:
+          type:
+            - string
+            - 'null'
+          description: 触发停止的自定义序列。
         usage:
           $ref: '#/components/schemas/Usage'
+      additionalProperties: true
+    GeminiPart:
+      type: object
+      description: Gemini 原生协议的单个内容片段，可包含文本、媒体或函数数据。
+      properties:
+        text:
+          type: string
+          description: 文本内容。
+        inlineData:
+          type: object
+          description: 内联的 base64 编码媒体。
+          properties:
+            mimeType:
+              type: string
+            data:
+              type: string
+          required:
+            - mimeType
+            - data
+          additionalProperties: true
+        fileData:
+          type: object
+          description: 通过 URI 引用的媒体。
+          properties:
+            mimeType:
+              type: string
+            fileUri:
+              type: string
+          required:
+            - fileUri
+          additionalProperties: true
+        functionCall:
+          type: object
+          description: 模型提出的函数调用。
+          additionalProperties: true
+        functionResponse:
+          type: object
+          description: 返回给模型的函数调用结果。
+          additionalProperties: true
+      additionalProperties: true
+    GeminiContent:
+      type: object
+      description: Gemini 原生协议中的一轮对话内容。
+      properties:
+        role:
+          type: string
+          description: 内容作者，通常为 user 或 model。
+          enum:
+            - user
+            - model
+        parts:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/GeminiPart'
+      required:
+        - parts
+      additionalProperties: true
+    GeminiGenerationConfig:
+      type: object
+      description: 可选的 Gemini 生成参数。
+      properties:
+        temperature:
+          type: number
+        topP:
+          type: number
+        topK:
+          type: integer
+        candidateCount:
+          type: integer
+        maxOutputTokens:
+          type: integer
+        stopSequences:
+          type: array
+          items:
+            type: string
+        responseMimeType:
+          type: string
+        responseSchema:
+          type: object
+          description: 支持时用于结构化输出的 JSON Schema。
+          additionalProperties: true
+      additionalProperties: true
+    GeminiGenerateContentRequest:
+      type: object
+      description: Gemini 原生 generateContent 请求体。
+      properties:
+        contents:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/GeminiContent'
+        systemInstruction:
+          $ref: '#/components/schemas/GeminiContent'
+        tools:
+          type: array
+          description: 函数声明或其他 Gemini 工具。
+          items:
+            type: object
+            additionalProperties: true
+        toolConfig:
+          type: object
+          additionalProperties: true
+        safetySettings:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        generationConfig:
+          $ref: '#/components/schemas/GeminiGenerationConfig'
+        cachedContent:
+          type: string
+          description: 可选的缓存内容资源名称。
+      required:
+        - contents
+      additionalProperties: true
+    GeminiCandidate:
+      type: object
+      description: Gemini 返回的单个候选结果。
+      properties:
+        content:
+          $ref: '#/components/schemas/GeminiContent'
+        finishReason:
+          type: string
+        index:
+          type: integer
+        safetyRatings:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        citationMetadata:
+          type: object
+          additionalProperties: true
+        groundingMetadata:
+          type: object
+          additionalProperties: true
+      additionalProperties: true
+    GeminiGenerateContentResponse:
+      type: object
+      description: Gemini 原生 generateContent 响应。
+      properties:
+        candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/GeminiCandidate'
+        promptFeedback:
+          type: object
+          additionalProperties: true
+        usageMetadata:
+          type: object
+          properties:
+            promptTokenCount:
+              type: integer
+            candidatesTokenCount:
+              type: integer
+            totalTokenCount:
+              type: integer
+          additionalProperties: true
+        modelVersion:
+          type: string
+        responseId:
+          type: string
       additionalProperties: true
     ResponseInputTextPart:
       type: object
